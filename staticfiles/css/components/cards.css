@@ -95,3 +95,37 @@
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+/* Rodape com acoes distribuidas */
+.card-footer-split {
+    justify-content: space-between;
+}
+
+/* Rodape com acoes distribuidas */
+.card-footer.card-footer-split {
+    justify-content: space-between;
+}
+
+/* Titulo com indicacao de exclusao */
+.card-title-danger {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.card-title-danger .btn-icon {
+    color: var(--color-danger);
+    width: 20px;
+    height: 20px;
+}
+
+/* Resumo de um registro */
+.card-record {
+    margin: var(--spacing-md) 0;
+    padding: var(--spacing-md);
+
+    background-color: var(--color-background);
+    border-radius: var(--border-radius);
+
+    overflow-wrap: anywhere;
+}
