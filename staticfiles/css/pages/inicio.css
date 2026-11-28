@@ -1,0 +1,88 @@
+.inicio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+/* Cabecalho */
+.inicio-header h1 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-2xl);
+}
+
+.inicio-header p {
+    margin: var(--spacing-sm) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-md);
+}
+
+/* Organizacao dos cards */
+.inicio-cards {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+/* Conteudo de cada card */
+.inicio-card-body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--spacing-lg);
+
+    min-height: 112px;
+}
+
+/* Conteudo textual */
+.inicio-card-content {
+    min-width: 0;
+}
+
+/* Icones dos modulos */
+.inicio-card .card-icon {
+    width: 64px;
+    height: 64px;
+}
+
+.inicio-card .card-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Destaque visual do estoque */
+.inicio-icon-estoque {
+    background-color: var(--color-cream);
+}
+
+/* Botao de acesso */
+.inicio-card-action {
+    white-space: nowrap;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+
+    .inicio-header h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    .inicio-card-body {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    .inicio-card .card-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .inicio-card .card-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .inicio-card-action {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}

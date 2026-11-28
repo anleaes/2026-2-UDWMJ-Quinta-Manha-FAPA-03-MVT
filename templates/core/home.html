@@ -1,12 +1,117 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     Página Inicial - {{ block.super }}
 {% endblock title %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/inicio.css' %}">
+{% endblock extra_css %}
+
 {% block body %}
 
-    <h1>Bem-vindo à Papelaria A3</h1>
-    <p>Sistema de gerenciamento de materiais, estoque e vendas.</p>
+    <section class="inicio">
+
+        <header class="inicio-header">
+            <h1>Bem-vindo à Papelaria!</h1>
+            <p>Sistema de gerenciamento de papelaria.</p>
+        </header>
+
+        <div class="inicio-cards">
+
+            <!-- Cadastros -->
+            <article class="card inicio-card">
+                <div class="card-body inicio-card-body">
+
+                    <div class="card-icon">
+                        <svg aria-hidden="true">
+                            <use href="{% static 'img/svg/icons.svg' %}#book-open"></use>
+                        </svg>
+                    </div>
+
+                    <div class="inicio-card-content">
+                        <h2 class="card-title">Cadastros</h2>
+
+                        <p class="card-description">
+                            Gerencie materiais, fornecedores,
+                            compradores e funcionários.
+                        </p>
+                    </div>
+
+                    <a href="{% url 'materiais_papelaria:listar_materiais' %}"
+                       class="btn btn-primary inicio-card-action"
+                       aria-label="Acessar cadastros">
+
+                        <span aria-hidden="true">→</span>
+                        Acessar
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- Estoque -->
+            <article class="card inicio-card">
+                <div class="card-body inicio-card-body">
+
+                    <div class="card-icon inicio-icon-estoque">
+                        <svg aria-hidden="true">
+                            <use href="{% static 'img/svg/icons.svg' %}#warehouse"></use>
+                        </svg>
+                    </div>
+
+                    <div class="inicio-card-content">
+                        <h2 class="card-title">Estoque</h2>
+
+                        <p class="card-description">
+                            Consulte saldos, registre entradas
+                            e realize ajustes.
+                        </p>
+                    </div>
+
+                    <a href="{% url 'estoques:listar_estoques' %}"
+                       class="btn btn-primary inicio-card-action"
+                       aria-label="Acessar estoque">
+
+                        <span aria-hidden="true">→</span>
+                        Acessar
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- Vendas -->
+            <article class="card inicio-card">
+                <div class="card-body inicio-card-body">
+
+                    <div class="card-icon">
+                        <svg aria-hidden="true">
+                            <use href="{% static 'img/svg/icons.svg' %}#shopping-cart"></use>
+                        </svg>
+                    </div>
+
+                    <div class="inicio-card-content">
+                        <h2 class="card-title">Vendas</h2>
+
+                        <p class="card-description">
+                            Registre vendas, adicione itens
+                            e realize pagamentos.
+                        </p>
+                    </div>
+
+                    <a href="{% url 'vendas:listar_vendas' %}"
+                       class="btn btn-primary inicio-card-action"
+                       aria-label="Acessar vendas">
+
+                        <span aria-hidden="true">→</span>
+                        Acessar
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+
+    </section>
 
 {% endblock body %}
