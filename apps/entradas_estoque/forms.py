@@ -21,5 +21,8 @@ class EntradaEstoqueForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['fornecedor'].queryset = Fornecedor.objects.filter(ativo=True)
-        self.fields['material'].queryset = MaterialPapelaria.objects.filter(ativo=True)
+        self.fields['material'].queryset = MaterialPapelaria.objects.filter(
+            ativo=True,
+            estoque__isnull=False,
+        )
         self.fields['funcionario'].queryset = Funcionario.objects.filter(ativo=True)
