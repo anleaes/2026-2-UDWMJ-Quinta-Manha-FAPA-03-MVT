@@ -10,6 +10,26 @@ class CompradorForm(forms.ModelForm):
         exclude = ()
 
         widgets = {
+            'nome_completo': forms.TextInput(
+                attrs={
+                    'placeholder': 'Informe o nome completo'
+                }
+            ),
+
+            'cpf': forms.TextInput(
+                attrs={
+                    'placeholder': 'Somente números',
+                    'inputmode': 'numeric'
+                }
+            ),
+
+            'telefone_contato': forms.TextInput(
+                attrs={
+                    'placeholder': '(00) 00000-0000',
+                    'inputmode': 'tel'
+                }
+            ),
+
             'data_nascimento': forms.DateInput(
                 format='%Y-%m-%d',
                 attrs={'type': 'date'}
