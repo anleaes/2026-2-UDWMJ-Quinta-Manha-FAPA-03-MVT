@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from .models import Fornecedor
 from .forms import FornecedorForm
+from django.db.models.deletion import ProtectedError
 
 
 def adicionar_fornecedor(request):
@@ -54,6 +55,17 @@ def editar_fornecedor(request, id_fornecedor):
 @require_POST
 def excluir_fornecedor(request, id_fornecedor):
     fornecedor = get_object_or_404(Fornecedor, id=id_fornecedor)
-    fornecedor.delete()
+
+    try:
+        fornecedor.delete()
+    except ProtectedError:
+        template_name = 'fornecedores/listar_fornecedores.html'
+
+        context = {
+            'fornecedores': Fornecedor.objects.all(),
+            'erro': 'Não é possível excluir um fornecedor que possui registros associados.',
+        }
+
+        return render(request, template_name, context)
 
     return redirect('fornecedores:listar_fornecedores')
