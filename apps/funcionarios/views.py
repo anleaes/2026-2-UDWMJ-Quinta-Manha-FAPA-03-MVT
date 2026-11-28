@@ -64,7 +64,7 @@ def excluir_funcionario(request, id_funcionario):
 
         context = {
             'funcionarios': Funcionario.objects.all(),
-            'erro': 'Não é possível excluir um funcionário que possui vendas associadas.',
+            'erro': 'Não é possível excluir um funcionário que possui registros associados.',
         }
 
         return render(request, template_name, context)
