@@ -1,24 +1,90 @@
-
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Excluir Comprador - {{ block.super }}
+    Excluir comprador - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
-<h2>Excluir comprador</h2>
 
-<p>
-    Tem certeza de que deseja excluir
-    <strong>{{ comprador.nome_completo }}</strong>?
-</p>
+    <div class="page-header">
+        <div>
+            <h1>Excluir comprador</h1>
 
-<form method="POST">
-    {% csrf_token %}
-    <button type="submit">Confirmar exclusão</button>
+            <p class="page-description">
+                Confirme a remoção do cadastro.
+            </p>
+        </div>
+    </div>
 
-    <a href="{% url 'compradores:listar_compradores' %}">
-        Cancelar
-    </a>
-</form>
+    <form method="POST" class="form">
+
+        {% csrf_token %}
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2 class="card-title card-title-danger">
+
+                    <svg class="btn-icon" aria-hidden="true">
+                        <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
+                    </svg>
+
+                    Confirmar exclusão
+
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    Tem certeza de que deseja excluir este comprador?
+                </p>
+
+                <div class="card-record">
+
+                    <strong>
+                        {{ comprador.nome_completo }}
+                    </strong>
+
+                    <p class="card-description">
+                        CPF: {{ comprador.cpf }}
+                    </p>
+
+                </div>
+
+                <div class="alert alert-warning">
+                    <p class="alert-message">
+                        Esta ação não pode ser desfeita.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                <a href="{% url 'compradores:listar_compradores' %}"
+                   class="btn btn-neutral">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="btn btn-danger-solid">
+
+                    <svg class="btn-icon" aria-hidden="true">
+                        <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
+                    </svg>
+
+                    Confirmar exclusão
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
 {% endblock body %}
