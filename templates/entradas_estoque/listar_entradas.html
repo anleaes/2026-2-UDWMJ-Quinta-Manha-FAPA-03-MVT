@@ -8,12 +8,6 @@
 
 <h2>Entradas de Estoque</h2>
 
-{% if messages %}
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
-{% endif %}
-
 <a href="{% url 'entradas_estoque:adicionar_entrada' %}">
     Registrar nova entrada
 </a>

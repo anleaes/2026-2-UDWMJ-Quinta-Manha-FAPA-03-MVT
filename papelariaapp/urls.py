@@ -22,6 +22,7 @@ urlpatterns = [
         'entradas-estoque/',
         include('entradas_estoque.urls', namespace='entradas_estoque'),
     ),
+    path('ajustes-estoque/', include('ajustes_estoque.urls')),
     path('vendas/', include('vendas.urls')),
     path('itens-venda/', include('itens_venda.urls')),
 ]
