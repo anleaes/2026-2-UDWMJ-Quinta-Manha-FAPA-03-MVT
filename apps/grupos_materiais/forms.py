@@ -8,6 +8,20 @@ class GrupoMaterialForm(forms.ModelForm):
         model = GrupoMaterial
         exclude = ()
 
+        widgets = {
+            'nome': forms.TextInput(
+                attrs={
+                    'placeholder': 'Informe o nome do grupo'
+                }
+            ),
+
+            'segmento': forms.TextInput(
+                attrs={
+                    'placeholder': 'Ex.: Escolar'
+                }
+            )
+        }
+
     def clean(self):
         cleaned_data = super().clean()
 
