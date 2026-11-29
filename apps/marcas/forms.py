@@ -8,7 +8,25 @@ class MarcaForm(forms.ModelForm):
         model = Marca
         exclude = ()
         widgets = {
-            'descricao': forms.Textarea(attrs={'rows': 3, 'cols': 40}),
+            'nome': forms.TextInput(
+                attrs={
+                    'placeholder': 'Informe o nome da marca'
+                }
+            ),
+
+            'descricao': forms.Textarea(
+                attrs={
+                    'rows': 3,
+                    'cols': 40,
+                    'placeholder': 'Descreva a marca'
+                }
+            ),
+
+            'pais_origem': forms.TextInput(
+                attrs={
+                    'placeholder': 'Ex.: Brasil'
+                }
+            )
         }
 
     def clean_nome(self):
