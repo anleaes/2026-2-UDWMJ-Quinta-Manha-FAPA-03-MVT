@@ -24,6 +24,18 @@
 
 <br><br>
 
+{% if pagamento %}
+    <a href="{% url 'pagamentos:detalhar_pagamento' pagamento.id %}">
+        Visualizar pagamento
+    </a>
+{% elif venda.status == 'ABERTA' %}
+    <a href="{% url 'pagamentos:adicionar_pagamento' %}">
+        Registrar pagamento
+    </a>
+{% endif %}
+
+<br><br>
+
 {% if venda.status == 'ABERTA' %}
 
     <a href="{% url 'itens_venda:adicionar_item' venda.id %}">
