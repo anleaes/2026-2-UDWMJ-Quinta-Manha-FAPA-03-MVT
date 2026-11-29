@@ -1,70 +1,162 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Lista de Marcas - {{ block.super }}
+    Marcas - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
 
-<h2>Lista de Marcas</h2>
+    <div class="page-header">
 
-{% if erro %}
-    <p>{{ erro }}</p>
-{% endif %}
+        <div>
+            <h1>Marcas</h1>
 
-<a href="{% url 'marcas:adicionar_marca' %}">
-    Cadastrar nova marca
-</a>
+            <p class="page-description">
+                Gerencie os registros cadastrados no sistema.
+            </p>
+        </div>
 
-<br><br>
+        <div class="page-actions">
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>Descrição</th>
-            <th>País de Origem</th>
-            <th>Ativo</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for marca in marcas %}
-        <tr>
-            <td>{{ marca.id }}</td>
-            <td>{{ marca.nome }}</td>
-            <td>{{ marca.descricao }}</td>
-            <td>{{ marca.pais_origem }}</td>
-            <td>
-                {% if marca.ativo %}
-                    Sim
-                {% else %}
-                    Não
-                {% endif %}
-            </td>
-            <td>
-                <a href="{% url 'marcas:editar_marca' marca.id %}">
-                    Editar
-                </a>
+            <a href="{% url 'marcas:adicionar_marca' %}"
+               class="btn btn-primary">
 
-                <form method="POST"
-                      action="{% url 'marcas:excluir_marca' marca.id %}"
-                      onsubmit="return confirm('Deseja realmente excluir esta marca?');">
+                <svg class="btn-icon" aria-hidden="true">
+                    <use href="{% static 'img/svg/icons.svg' %}#plus"></use>
+                </svg>
 
-                    {% csrf_token %}
+                Nova marca
 
-                    <button type="submit">Excluir</button>
-                </form>
-            </td>
+            </a>
 
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="6">Nenhuma marca cadastrada.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+        </div>
+
+    </div>
+
+    {% if erro %}
+
+        <div class="alert-container">
+
+            <div class="alert alert-danger" role="alert">
+
+                <p class="alert-message">
+                    {{ erro }}
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <div class="table-container">
+
+        <table class="data-table"
+               aria-label="Marcas cadastradas">
+
+            <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Descrição</th>
+                    <th scope="col">País de origem</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for marca in marcas %}
+
+                    <tr>
+
+                        <td>{{ marca.nome }}</td>
+
+                        <td>{{ marca.descricao }}</td>
+
+                        <td>{{ marca.pais_origem }}</td>
+
+                        <td>
+
+                            {% if marca.ativo %}
+
+                                <span class="badge badge-success">
+                                    Ativo
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-neutral">
+                                    Inativo
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Editar marca -->
+                                <a href="{% url 'marcas:editar_marca' marca.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Editar marca"
+                                   aria-label="Editar {{ marca.nome }}">
+
+                                    <svg class="btn-icon"
+                                         aria-hidden="true">
+
+                                        <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
+
+                                    </svg>
+
+                                </a>
+
+                                <!-- Excluir marca -->
+                                <form method="POST"
+                                      action="{% url 'marcas:excluir_marca' marca.id %}"
+                                      data-confirm="Deseja realmente excluir esta marca?">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            title="Excluir marca"
+                                            aria-label="Excluir {{ marca.nome }}">
+
+                                        <svg class="btn-icon"
+                                             aria-hidden="true">
+
+                                            <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
+
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="table-empty">
+                            Nenhuma marca cadastrada.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 {% endblock body %}
