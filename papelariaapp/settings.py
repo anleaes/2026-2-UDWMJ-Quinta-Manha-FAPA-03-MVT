@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'marcas.apps.MarcasConfig',
+    'estoques.apps.EstoquesConfig',
 
     
     'core.apps.CoreConfig',
@@ -53,6 +54,7 @@ INSTALLED_APPS = [
     'compradores.apps.CompradoresConfig',
     'vendas.apps.VendasConfig',
     'itens_venda.apps.ItensVendaConfig',
+    'pagamentos.apps.PagamentosConfig',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
