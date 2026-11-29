@@ -26,3 +26,13 @@ def listar_pagamentos(request):
     pagamentos = Pagamento.objects.select_related('venda')
     context = {'pagamentos': pagamentos}
     return render(request, template_name, context)
+
+
+def detalhar_pagamento(request, id_pagamento, erro=None):
+    template_name = 'pagamentos/detalhar_pagamento.html'
+    pagamento = get_object_or_404(
+        Pagamento.objects.select_related('venda'),
+        pk=id_pagamento,
+    )
+    context = {'pagamento': pagamento, 'erro': erro}
+    return render(request, template_name, context)
