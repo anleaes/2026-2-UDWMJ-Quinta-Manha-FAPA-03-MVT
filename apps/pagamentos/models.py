@@ -3,6 +3,7 @@ from decimal import Decimal
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models, transaction
+from django.utils import timezone
 
 
 class Pagamento(models.Model):
@@ -42,8 +43,6 @@ class Pagamento(models.Model):
     )
     data_pagamento = models.DateTimeField(auto_now_add=True, verbose_name='Data do pagamento')
 
-    objects = models.Manager()
-
     def clean(self):
         super().clean()
 
@@ -59,66 +58,47 @@ class Pagamento(models.Model):
                     'valor': 'O valor do pagamento deve corresponder ao total da venda.'
                 })
 
-    def save(self, *args, **kwargs):
-        if self._state.adding:
-            if self.status != self.Status.PENDENTE:
-                raise ValidationError('Todo pagamento deve ser registrado como pendente.')
+    @transaction.atomic
+    def registrar_pagamento(self):
+        if self.pk is not None:
+            raise ValidationError('Este pagamento já está cadastrado.')
 
-            from vendas.models import Venda
+        if self.status != self.Status.PENDENTE:
+            raise ValidationError('Todo pagamento deve ser registrado como pendente.')
 
-            with transaction.atomic():
-                existente = (
-                    type(self).objects.select_for_update()
-                    .filter(venda_id=self.venda_id)
-                    .first()
-                )
-                if existente is not None:
-                    if existente.status != self.Status.CANCELADO:
-                        raise ValidationError({
-                            'venda': 'Esta venda já possui um pagamento ativo.'
-                        })
+        from vendas.models import Venda
 
-                    existente.forma_pagamento = self.forma_pagamento
-                    existente.valor = self.valor
-                    existente.status = self.Status.PENDENTE
-                    existente.full_clean()
-                    models.Model.save(existente)
-                    self.pk = existente.pk
-                    self.status = existente.status
-                    self.data_pagamento = existente.data_pagamento
-                    self._state.adding = False
-                    return existente.pk
+        try:
+            self.venda = Venda.objects.select_for_update().get(pk=self.venda_id)
+        except Venda.DoesNotExist as erro:
+            raise ValidationError({'venda': 'Selecione uma venda cadastrada.'}) from erro
 
-                try:
-                    self.venda = Venda.objects.select_for_update().get(pk=self.venda_id)
-                except Venda.DoesNotExist as erro:
-                    raise ValidationError({'venda': 'Selecione uma venda cadastrada.'}) from erro
+        existente = (
+            type(self).objects.select_for_update()
+            .filter(venda_id=self.venda_id)
+            .first()
+        )
 
-                self.full_clean()
-                return super().save(*args, **kwargs)
-        else:
-            try:
-                with transaction.atomic():
-                    pagamento_atual = type(self).objects.select_for_update().get(pk=self.pk)
-                    if pagamento_atual.status in (
-                        self.Status.CONFIRMADO,
-                        self.Status.CANCELADO,
-                    ):
-                        raise ValidationError(
-                            'Pagamentos confirmados ou cancelados não podem ser alterados.'
-                        )
-                    if self.status != pagamento_atual.status:
-                        raise ValidationError(
-                            'O status só pode ser alterado pelos métodos do pagamento.'
-                        )
+        if existente is not None:
+            if existente.status != self.Status.CANCELADO:
+                raise ValidationError({
+                    'venda': 'Esta venda já possui um pagamento ativo.'
+                })
 
-                    from vendas.models import Venda
+            existente.venda = self.venda
+            existente.forma_pagamento = self.forma_pagamento
+            existente.valor = self.valor
+            existente.status = self.Status.PENDENTE
+            existente.data_pagamento = timezone.now()
+            existente.full_clean()
+            existente.save()
 
-                    self.venda = Venda.objects.select_for_update().get(pk=self.venda_id)
-                    self.full_clean()
-                    return super().save(*args, **kwargs)
-            except type(self).DoesNotExist as erro:
-                raise ValidationError('Pagamento não encontrado.') from erro
+            return existente
+
+        self.full_clean()
+        self.save()
+
+        return self
 
     def delete(self, *args, **kwargs):
         raise ValidationError('Pagamentos não podem ser excluídos; preserve o histórico.')
@@ -149,7 +129,7 @@ class Pagamento(models.Model):
             raise ValidationError('O valor do pagamento deve corresponder ao total atualizado da venda.')
 
         pagamento.status = self.Status.CONFIRMADO
-        models.Model.save(pagamento, update_fields=['status'])
+        pagamento.save(update_fields=['status'])
         venda.finalizar_venda()
 
         self.status = pagamento.status
@@ -169,7 +149,7 @@ class Pagamento(models.Model):
             raise ValidationError('Somente pagamentos pendentes podem ser cancelados.')
 
         pagamento.status = self.Status.CANCELADO
-        models.Model.save(pagamento, update_fields=['status'])
+        pagamento.save(update_fields=['status'])
         self.status = pagamento.status
         return self
 
@@ -178,10 +158,12 @@ class Pagamento(models.Model):
         verbose_name_plural = 'Pagamentos'
         ordering = ['-data_pagamento']
         constraints = [
+            # Impede pagamentos com valor zero ou negativo.
             models.CheckConstraint(
                 condition=models.Q(valor__gt=0),
                 name='pagamento_valor_positivo',
             ),
+            # Permite somente as formas de pagamento definidas no model.
             models.CheckConstraint(
                 condition=models.Q(
                     forma_pagamento__in=[
@@ -193,6 +175,7 @@ class Pagamento(models.Model):
                 ),
                 name='pagamento_forma_valida',
             ),
+            # Impede o registro de status inválidos.
             models.CheckConstraint(
                 condition=models.Q(
                     status__in=['PENDENTE', 'CONFIRMADO', 'CANCELADO']
