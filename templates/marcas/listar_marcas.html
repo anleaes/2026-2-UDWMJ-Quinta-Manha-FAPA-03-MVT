@@ -117,7 +117,7 @@
                                 <!-- Excluir marca -->
                                 <form method="POST"
                                       action="{% url 'marcas:excluir_marca' marca.id %}"
-                                      onsubmit="return confirm('Deseja realmente excluir esta marca?');">
+                                      data-confirm="Deseja realmente excluir esta marca?">
 
                                     {% csrf_token %}
 
