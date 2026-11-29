@@ -1,5 +1,6 @@
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import PagamentoForm
 from .models import Pagamento
@@ -36,3 +37,25 @@ def detalhar_pagamento(request, id_pagamento, erro=None):
     )
     context = {'pagamento': pagamento, 'erro': erro}
     return render(request, template_name, context)
+
+
+@require_POST
+def confirmar_pagamento(request, id_pagamento):
+    pagamento = get_object_or_404(Pagamento, pk=id_pagamento)
+    try:
+        pagamento.confirmar_pagamento()
+    except ValidationError as erro:
+        return detalhar_pagamento(request, id_pagamento, erro.messages[0])
+
+    return redirect('pagamentos:detalhar_pagamento', id_pagamento=id_pagamento)
+
+
+@require_POST
+def cancelar_pagamento(request, id_pagamento):
+    pagamento = get_object_or_404(Pagamento, pk=id_pagamento)
+    try:
+        pagamento.cancelar_pagamento()
+    except ValidationError as erro:
+        return detalhar_pagamento(request, id_pagamento, erro.messages[0])
+
+    return redirect('pagamentos:detalhar_pagamento', id_pagamento=id_pagamento)
