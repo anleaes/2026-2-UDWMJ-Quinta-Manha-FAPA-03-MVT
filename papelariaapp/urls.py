@@ -25,6 +25,7 @@ urlpatterns = [
     path('ajustes-estoque/', include('ajustes_estoque.urls')),
     path('vendas/', include('vendas.urls')),
     path('itens-venda/', include('itens_venda.urls')),
+    path('pagamentos/', include('pagamentos.urls')),
 ]
 
 urlpatterns += static(

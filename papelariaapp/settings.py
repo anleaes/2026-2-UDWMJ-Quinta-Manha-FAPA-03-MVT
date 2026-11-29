@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'compradores.apps.CompradoresConfig',
     'vendas.apps.VendasConfig',
     'itens_venda.apps.ItensVendaConfig',
+    'pagamentos.apps.PagamentosConfig',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

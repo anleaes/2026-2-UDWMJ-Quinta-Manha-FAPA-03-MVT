@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
@@ -24,13 +25,33 @@
 
 <br><br>
 
-{% if venda.status == 'ABERTA' %}
-
-    <a href="{% url 'itens_venda:adicionar_item' venda.id %}">
-        Adicionar item
+{% if pagamento %}
+    <a href="{% url 'pagamentos:detalhar_pagamento' pagamento.id %}">
+        Visualizar pagamento
     </a>
 
     <br><br>
+{% endif %}
+
+{% if venda.status == 'ABERTA' and venda.itens.exists and venda.valor_total > 0 %}
+    {% if not pagamento or pagamento.status == 'CANCELADO' %}
+        <a href="{% url 'pagamentos:adicionar_pagamento' venda.id %}">
+            Registrar pagamento
+        </a>
+
+        <br><br>
+    {% endif %}
+{% endif %}
+
+{% if venda.status == 'ABERTA' %}
+
+    {% if not pagamento or pagamento.status == 'CANCELADO' %}
+        <a href="{% url 'itens_venda:adicionar_item' venda.id %}">
+            Adicionar item
+        </a>
+
+        <br><br>
+    {% endif %}
 
     <a href="{% url 'vendas:editar_venda' venda.id %}">
         Editar venda

@@ -1,3 +1,4 @@
+
 from django.db import models, transaction
 from django.core.validators import MinValueValidator
 from django.core.exceptions import ValidationError
@@ -48,6 +49,17 @@ class ItemVenda(models.Model):
                 "O material precisa estar ativo."
             )
 
+    def _validar_pagamento_pendente(self):
+        from pagamentos.models import Pagamento
+
+        if Pagamento.objects.filter(
+            venda_id=self.venda_id,
+            status=Pagamento.Status.PENDENTE,
+        ).exists():
+            raise ValidationError(
+                "Os itens não podem ser alterados enquanto houver um pagamento pendente."
+            )
+
     def _validar_estoque(self):
         try:
             estoque = Estoque.objects.get(
@@ -76,6 +88,7 @@ class ItemVenda(models.Model):
             )
 
         self._validar_venda_aberta()
+        self._validar_pagamento_pendente()
         self._validar_material_ativo()
 
         if self.venda.itens.filter(
@@ -102,6 +115,7 @@ class ItemVenda(models.Model):
             )
 
         self._validar_venda_aberta()
+        self._validar_pagamento_pendente()
 
         self.quantidade = quantidade
 
@@ -119,6 +133,7 @@ class ItemVenda(models.Model):
             )
 
         self._validar_venda_aberta()
+        self._validar_pagamento_pendente()
 
         self.delete()
 

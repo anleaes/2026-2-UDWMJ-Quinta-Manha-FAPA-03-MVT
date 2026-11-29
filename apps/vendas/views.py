@@ -38,9 +38,11 @@ def detalhar_venda(request, id_venda):
     template_name = 'vendas/detalhar_venda.html'
 
     venda = get_object_or_404(Venda, id=id_venda)
+    pagamento = getattr(venda, 'pagamento', None)
 
     context = {
-        'venda': venda
+        'venda': venda,
+        'pagamento': pagamento,
     }
 
     return render(request, template_name, context)

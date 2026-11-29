@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Cadastrar Pagamento - {{ block.super }}
+{% endblock title %}
+
+{% block body %}
+
+<h2>Cadastrar Pagamento</h2>
+
+<p><strong>Venda:</strong> #{{ venda.id }}</p>
+<p><strong>Valor Total:</strong> R$ {{ venda.valor_total|floatformat:2 }}</p>
+
+<p>Pagamento simulado para fins acadêmicos.</p>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Registrar pagamento</button>
+</form>
+
+<a href="{% url 'pagamentos:listar_pagamentos' %}">Voltar para pagamentos</a>
+
+{% endblock body %}
