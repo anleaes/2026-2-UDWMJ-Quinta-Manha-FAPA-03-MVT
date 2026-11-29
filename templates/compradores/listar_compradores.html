@@ -1,58 +1,127 @@
-
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Lista de Compradores - {{ block.super }}
+    Compradores - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
-<h2>Compradores cadastrados</h2>
 
-{% if messages %}
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
-{% endif %}
+    <div class="page-header">
 
-<a href="{% url 'compradores:adicionar_comprador' %}">
-    Cadastrar comprador
-</a>
+        <div>
+            <h1>Compradores</h1>
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>Nome completo</th>
-            <th>CPF</th>
-            <th>Telefone</th>
-            <th>Data de nascimento</th>
-            <th>Data de cadastro</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
+            <p class="page-description">
+                Gerencie os registros cadastrados no sistema.
+            </p>
+        </div>
 
-    <tbody>
-        {% for comprador in compradores %}
-        <tr>
-            <td>{{ comprador.nome_completo }}</td>
-            <td>{{ comprador.cpf }}</td>
-            <td>{{ comprador.telefone_contato }}</td>
-            <td>{{ comprador.data_nascimento|date:"d/m/Y" }}</td>
-            <td>{{ comprador.data_cadastro|date:"d/m/Y" }}</td>
-            <td>
-                <a href="{% url 'compradores:editar_cadastro_comprador' comprador.id %}">
-                    Editar
-                </a>
+        <div class="page-actions">
 
-                <a href="{% url 'compradores:excluir_comprador' comprador.id %}">
-                    Excluir
-                </a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="6">Nenhum comprador cadastrado.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+            <a href="{% url 'compradores:adicionar_comprador' %}"
+               class="btn btn-primary">
+
+                <svg class="btn-icon" aria-hidden="true">
+                    <use href="{% static 'img/svg/icons.svg' %}#plus"></use>
+                </svg>
+
+                Novo comprador
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table" aria-label="Compradores cadastrados">
+
+            <thead>
+                <tr>
+                    <th scope="col">Nome completo</th>
+                    <th scope="col">CPF</th>
+                    <th scope="col">Telefone</th>
+                    <th scope="col">Nascimento</th>
+                    <th scope="col">Cadastro</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for comprador in compradores %}
+
+                    <tr>
+
+                        <td>
+                            {{ comprador.nome_completo }}
+                        </td>
+
+                        <td class="table-nowrap">
+                            {{ comprador.cpf }}
+                        </td>
+
+                        <td class="table-nowrap">
+                            {{ comprador.telefone_contato }}
+                        </td>
+
+                        <td class="table-nowrap">
+                            {{ comprador.data_nascimento|date:"d/m/Y" }}
+                        </td>
+
+                        <td class="table-nowrap">
+                            {{ comprador.data_cadastro|date:"d/m/Y" }}
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Editar comprador -->
+                                <a href="{% url 'compradores:editar_cadastro_comprador' comprador.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Editar comprador"
+                                   aria-label="Editar {{ comprador.nome_completo }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
+                                    </svg>
+
+                                </a>
+
+                                <!-- Excluir comprador -->
+                                <a href="{% url 'compradores:excluir_comprador' comprador.id %}"
+                                   class="btn btn-danger btn-sm"
+                                   title="Excluir comprador"
+                                   aria-label="Excluir {{ comprador.nome_completo }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="table-empty">
+                            Nenhum comprador cadastrado.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
 {% endblock body %}

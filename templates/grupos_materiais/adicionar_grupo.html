@@ -1,19 +1,131 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Cadastro de Grupos - {{ block.super }}
+    {% if form.instance.pk %}
+        Editar grupo
+    {% else %}
+        Novo grupo
+    {% endif %} - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
 
-<h2>Cadastro de Grupos de Materiais</h2>
+    <div class="page-header">
 
-<form method="POST">
-    {% csrf_token %}
+        <div>
 
-    {{ form.as_p }}
+            {% if form.instance.pk %}
 
-    <button type="submit">Salvar</button>
-</form>
+                <h1>Editar grupo</h1>
+
+                <p class="page-description">
+                    Atualize os dados cadastrados.
+                </p>
+
+            {% else %}
+
+                <h1>Novo grupo</h1>
+
+                <p class="page-description">
+                    Preencha os dados para cadastrar.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <form method="POST" class="form">
+
+        {% csrf_token %}
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2 class="card-title">
+                    Dados do grupo
+                </h2>
+            </div>
+
+            <div class="card-body">
+
+                {{ form.non_field_errors }}
+
+                <div class="form-grid">
+
+                    <!-- Nome do grupo -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.nome.id_for_label }}">
+                            Nome
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.nome }}
+                        {{ form.nome.errors }}
+
+                    </div>
+
+                    <!-- Segmento -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.segmento.id_for_label }}">
+                            Segmento
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.segmento }}
+                        {{ form.segmento.errors }}
+
+                    </div>
+
+                    <!-- Status do grupo -->
+                    <div class="form-group form-full">
+
+                        <div class="form-check">
+
+                            {{ form.ativo }}
+
+                            <label for="{{ form.ativo.id_for_label }}">
+                                Grupo ativo
+                            </label>
+
+                        </div>
+
+                        {{ form.ativo.errors }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                <a href="{% url 'grupos_materiais:listar_grupos' %}"
+                   class="btn btn-neutral">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+
+                    {% if form.instance.pk %}
+                        Salvar alterações
+                    {% else %}
+                        Salvar grupo
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
 
 {% endblock body %}

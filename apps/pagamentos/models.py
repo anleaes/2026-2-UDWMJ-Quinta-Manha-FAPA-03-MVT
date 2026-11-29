@@ -73,11 +73,15 @@ class Pagamento(models.Model):
         except Venda.DoesNotExist as erro:
             raise ValidationError({'venda': 'Selecione uma venda cadastrada.'}) from erro
 
-        existente = (
-            type(self).objects.select_for_update()
-            .filter(venda_id=self.venda_id)
-            .first()
-        )
+        if not self.venda.itens.exists():
+            raise ValidationError('A venda precisa possuir pelo menos um item.')
+
+        try:
+            existente = type(self).objects.select_for_update().get(
+                venda_id=self.venda_id
+            )
+        except type(self).DoesNotExist:
+            existente = None
 
         if existente is not None:
             if existente.status != self.Status.CANCELADO:
@@ -108,19 +112,22 @@ class Pagamento(models.Model):
         if self.pk is None:
             raise ValidationError('O pagamento precisa estar cadastrado para ser confirmado.')
 
+        from vendas.models import Venda
+
         try:
-            pagamento = type(self).objects.select_for_update().get(pk=self.pk)
-        except type(self).DoesNotExist as erro:
-            raise ValidationError('Pagamento não encontrado.') from erro
+            venda = Venda.objects.select_for_update().get(pk=self.venda_id)
+            pagamento = type(self).objects.select_for_update().get(
+                pk=self.pk,
+                venda_id=venda.pk,
+            )
+        except (Venda.DoesNotExist, type(self).DoesNotExist) as erro:
+            raise ValidationError('Pagamento ou venda não encontrados.') from erro
 
         if pagamento.status != self.Status.PENDENTE:
             raise ValidationError('Somente pagamentos pendentes podem ser confirmados.')
         if pagamento.valor <= 0:
             raise ValidationError('O valor do pagamento deve ser maior que zero.')
 
-        from vendas.models import Venda
-
-        venda = Venda.objects.select_for_update().get(pk=pagamento.venda_id)
         if venda.status != Venda.Status.ABERTA:
             raise ValidationError('Não é possível confirmar pagamento de venda cancelada ou finalizada.')
 

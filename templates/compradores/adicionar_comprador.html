@@ -1,20 +1,150 @@
-
 {% extends 'base.html' %}
 
 {% block title %}
-    Cadastro de Compradores - {{ block.super }}
+    {% if form.instance.pk %}
+        Editar comprador
+    {% else %}
+        Novo comprador
+    {% endif %} - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
-<h2>Cadastro de Compradores</h2>
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
+    <div class="page-header">
+        <div>
 
-    <button type="submit">Salvar</button>
-    <a href="{% url 'compradores:listar_compradores' %}">
-        Cancelar
-    </a>
-</form>
+            {% if form.instance.pk %}
+
+                <h1>Editar comprador</h1>
+                <p class="page-description">
+                    Atualize os dados cadastrados.
+                </p>
+
+            {% else %}
+
+                <h1>Novo comprador</h1>
+                <p class="page-description">
+                    Preencha os dados para cadastrar.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <form method="POST" class="form">
+
+        {% csrf_token %}
+
+        <div class="card">
+
+            <div class="card-header">
+                <h2 class="card-title">
+                    Dados do comprador
+                </h2>
+            </div>
+
+            <div class="card-body">
+
+                {{ form.non_field_errors }}
+
+                <div class="form-grid">
+
+                    <!-- Nome completo -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.nome_completo.id_for_label }}">
+                            Nome completo
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.nome_completo }}
+                        {{ form.nome_completo.errors }}
+
+                    </div>
+
+                    <!-- CPF -->
+                    <div class="form-group">
+
+                        <label for="{{ form.cpf.id_for_label }}">
+                            CPF
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.cpf }}
+                        {{ form.cpf.errors }}
+
+                    </div>
+
+                    <!-- Telefone -->
+                    <div class="form-group">
+
+                        <label for="{{ form.telefone_contato.id_for_label }}">
+                            Telefone
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.telefone_contato }}
+                        {{ form.telefone_contato.errors }}
+
+                    </div>
+
+                    <!-- Data de nascimento -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.data_nascimento.id_for_label }}">
+                            Data de nascimento
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.data_nascimento }}
+                        {{ form.data_nascimento.errors }}
+
+                    </div>
+
+                    <!-- Data de cadastro na edicao -->
+                    {% if form.instance.pk %}
+
+                        <div class="form-group form-full">
+
+                            <p class="form-help">
+                                Cadastrado em
+                                {{ form.instance.data_cadastro|date:"d/m/Y" }}
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                <a href="{% url 'compradores:listar_compradores' %}"
+                   class="btn btn-neutral">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+
+                    {% if form.instance.pk %}
+                        Salvar alterações
+                    {% else %}
+                        Salvar comprador
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
+
 {% endblock body %}

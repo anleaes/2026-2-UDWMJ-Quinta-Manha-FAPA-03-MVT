@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'marcas.apps.MarcasConfig',
     'estoques.apps.EstoquesConfig',
+    'entradas_estoque.apps.EntradasEstoqueConfig',
+    'ajustes_estoque.apps.AjustesEstoqueConfig',
 
     
     'core.apps.CoreConfig',

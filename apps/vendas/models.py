@@ -1,3 +1,4 @@
+
 from decimal import Decimal
 
 from django.db import models, transaction
@@ -141,19 +142,30 @@ class Venda(models.Model):
                 "Uma venda com pagamento confirmado não pode ser cancelada."
             )
 
-        pagamento_pendente = Pagamento.objects.select_for_update().filter(
-            venda_id=venda.pk,
-            status=Pagamento.Status.PENDENTE,
-        ).first()
+        try:
+            pagamento_pendente = Pagamento.objects.select_for_update().get(
+                venda_id=venda.pk,
+                status=Pagamento.Status.PENDENTE,
+            )
+        except Pagamento.DoesNotExist:
+            pagamento_pendente = None
+
         if pagamento_pendente is not None:
             pagamento_pendente.status = Pagamento.Status.CANCELADO
-            models.Model.save(pagamento_pendente, update_fields=["status"])
+            pagamento_pendente.save(update_fields=["status"])
 
         venda.status = self.Status.CANCELADA
         venda.save(update_fields=["status"])
         self.status = venda.status
 
+    @transaction.atomic
     def atualizar_dados(self, comprador, funcionario):
+        venda = Venda.objects.select_for_update().get(
+            pk=self.pk
+        )
+
+        self.status = venda.status
+
         if self.status != self.Status.ABERTA:
             raise ValidationError(
                 "Somente vendas abertas podem ser editadas."
@@ -161,12 +173,16 @@ class Venda(models.Model):
 
         if not funcionario.ativo:
             raise ValidationError(
-                "O funcionario precisa estar ativo."
+                "O funcionário precisa estar ativo."
             )
 
         self.comprador = comprador
         self.funcionario = funcionario
-        self.save(update_fields=["comprador", "funcionario"])
+
+        self.save(update_fields=[
+            "comprador",
+            "funcionario"
+        ])
 
     class Meta:
         verbose_name = "Venda"
