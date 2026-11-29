@@ -1,7 +1,8 @@
 from django.core.exceptions import ValidationError
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import PagamentoForm
+from .models import Pagamento
 
 
 def adicionar_pagamento(request):
@@ -17,4 +18,11 @@ def adicionar_pagamento(request):
             return redirect('pagamentos:detalhar_pagamento', id_pagamento=pagamento.pk)
 
     context = {'form': form}
+    return render(request, template_name, context)
+
+
+def listar_pagamentos(request):
+    template_name = 'pagamentos/listar_pagamentos.html'
+    pagamentos = Pagamento.objects.select_related('venda')
+    context = {'pagamentos': pagamentos}
     return render(request, template_name, context)
