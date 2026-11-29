@@ -114,7 +114,7 @@
                                 <!-- Excluir grupo -->
                                 <form method="POST"
                                       action="{% url 'grupos_materiais:excluir_grupo' grupo.id %}"
-                                      onsubmit="return confirm('Deseja realmente excluir este grupo?');">
+                                      data-confirm="Deseja realmente excluir este grupo de materiais?">
 
                                     {% csrf_token %}
 
