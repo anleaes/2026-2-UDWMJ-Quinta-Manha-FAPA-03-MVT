@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Detalhes do Pagamento - {{ block.super }}
+{% endblock title %}
+
+{% block body %}
+
+<h2>Detalhes do Pagamento #{{ pagamento.id }}</h2>
+
+{% if erro %}
+    <p>{{ erro }}</p>
+{% endif %}
+
+<p><strong>Venda:</strong> <a href="{% url 'vendas:detalhar_venda' pagamento.venda_id %}">Venda #{{ pagamento.venda_id }}</a></p>
+<p><strong>Forma de pagamento:</strong> {{ pagamento.get_forma_pagamento_display }}</p>
+<p><strong>Valor:</strong> R$ {{ pagamento.valor|floatformat:2 }}</p>
+<p><strong>Status:</strong> {{ pagamento.get_status_display }}</p>
+<p><strong>Data:</strong> {{ pagamento.data_pagamento|date:"d/m/Y H:i" }}</p>
+
+{% if pagamento.status == 'PENDENTE' %}
+    <form method="POST" action="{% url 'pagamentos:confirmar_pagamento' pagamento.id %}">
+        {% csrf_token %}
+        <button type="submit">Confirmar pagamento</button>
+    </form>
+
+    <form method="POST" action="{% url 'pagamentos:cancelar_pagamento' pagamento.id %}">
+        {% csrf_token %}
+        <button type="submit">Cancelar pagamento</button>
+    </form>
+{% endif %}
+
+<a href="{% url 'pagamentos:listar_pagamentos' %}">Voltar para pagamentos</a>
+
+{% endblock body %}
