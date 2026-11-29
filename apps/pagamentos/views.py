@@ -2,23 +2,29 @@ from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from vendas.models import Venda
+
 from .forms import PagamentoForm
 from .models import Pagamento
 
 
-def adicionar_pagamento(request):
+def adicionar_pagamento(request, id_venda):
     template_name = 'pagamentos/adicionar_pagamento.html'
+    venda = get_object_or_404(Venda, pk=id_venda)
     form = PagamentoForm(request.POST or None)
+
     if request.method == 'POST' and form.is_valid():
         pagamento = form.save(commit=False)
+        pagamento.venda = venda
+        pagamento.valor = venda.valor_total
         try:
-            pagamento.save()
+            pagamento = pagamento.registrar_pagamento()
         except ValidationError as erro:
-            form.add_error(None, erro)
+            form.add_error(None, erro.messages)
         else:
             return redirect('pagamentos:detalhar_pagamento', id_pagamento=pagamento.pk)
 
-    context = {'form': form}
+    context = {'form': form, 'venda': venda}
     return render(request, template_name, context)
 
 
