@@ -41,6 +41,22 @@ class ItemVenda(models.Model):
                 "O material precisa estar ativo."
             )
 
+    def _validar_pagamento_pendente(self):
+        from pagamentos.models import Pagamento
+
+        if Pagamento.objects.filter(
+            venda_id=self.venda_id,
+            status=Pagamento.Status.PENDENTE,
+        ).exists():
+            raise ValidationError(
+                "Os itens não podem ser alterados enquanto houver um pagamento pendente."
+            )
+
+    def _bloquear_venda(self):
+        from vendas.models import Venda
+
+        self.venda = Venda.objects.select_for_update().get(pk=self.venda_id)
+
     def _atualizar_total_venda(self):
         self.venda.valor_total = self.venda.calcular_total()
         self.venda.save(update_fields=["valor_total"])
@@ -52,7 +68,9 @@ class ItemVenda(models.Model):
                 "Este item ja esta cadastrado."
             )
 
+        self._bloquear_venda()
         self._validar_venda_aberta()
+        self._validar_pagamento_pendente()
         self._validar_material_ativo()
 
         self.preco_unitario = self.material.preco_venda
@@ -69,7 +87,9 @@ class ItemVenda(models.Model):
                 "O item precisa estar cadastrado."
             )
 
+        self._bloquear_venda()
         self._validar_venda_aberta()
+        self._validar_pagamento_pendente()
 
         self.quantidade = quantidade
 
@@ -85,7 +105,9 @@ class ItemVenda(models.Model):
                 "O item precisa estar cadastrado."
             )
 
+        self._bloquear_venda()
         self._validar_venda_aberta()
+        self._validar_pagamento_pendente()
 
         self.delete()
 
