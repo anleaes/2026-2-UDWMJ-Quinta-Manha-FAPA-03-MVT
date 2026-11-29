@@ -28,6 +28,8 @@
         {% csrf_token %}
         <button type="submit">Cancelar pagamento</button>
     </form>
+{% elif pagamento.status == 'CANCELADO' and pagamento.venda.status == 'ABERTA' %}
+    <a href="{% url 'pagamentos:adicionar_pagamento' pagamento.venda_id %}">Registrar novo pagamento</a>
 {% endif %}
 
 <a href="{% url 'pagamentos:listar_pagamentos' %}">Voltar para pagamentos</a>
