@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}
@@ -7,6 +8,11 @@
 {% block body %}
 
 <h2>Cadastrar Pagamento</h2>
+
+<p><strong>Venda:</strong> #{{ venda.id }}</p>
+<p><strong>Valor Total:</strong> R$ {{ venda.valor_total|floatformat:2 }}</p>
+
+<p>Pagamento simulado para fins acadêmicos.</p>
 
 <form method="POST">
     {% csrf_token %}
