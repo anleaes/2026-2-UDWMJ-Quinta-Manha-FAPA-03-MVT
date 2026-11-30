@@ -1,71 +1,174 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Lista de Funcionários - {{ block.super }}
+    Funcionários - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
 
-<h2>Lista de Funcionários</h2>
+    <div class="page-header">
 
-{% if erro %}
-    <p>{{ erro }}</p>
-{% endif %}
+        <div>
+            <h1>Funcionários</h1>
 
-<a href="{% url 'funcionarios:adicionar_funcionario' %}">
-    Cadastrar novo funcionário
-</a>
+            <p class="page-description">
+                Gerencie os funcionários cadastrados no sistema.
+            </p>
+        </div>
 
-<br><br>
+        <div class="page-actions">
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>CPF</th>
-            <th>Cargo</th>
-            <th>Data de Admissão</th>
-            <th>Ativo</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for funcionario in funcionarios %}
-        <tr>
-            <td>{{ funcionario.id }}</td>
-            <td>{{ funcionario.nome }}</td>
-            <td>{{ funcionario.cpf }}</td>
-            <td>{{ funcionario.cargo }}</td>
-            <td>{{ funcionario.data_admissao|date:"d/m/Y" }}</td>
-            <td>
-                {% if funcionario.ativo %}
-                    Sim
-                {% else %}
-                    Não
-                {% endif %}
-            </td>
-            <td>
-                <a href="{% url 'funcionarios:editar_funcionario' funcionario.id %}">
-                    Editar
-                </a>
+            <a href="{% url 'funcionarios:adicionar_funcionario' %}"
+               class="btn btn-primary">
 
-                <form method="POST"
-                      action="{% url 'funcionarios:excluir_funcionario' funcionario.id %}"
-                      onsubmit="return confirm('Deseja realmente excluir este funcionário?');">
+                <svg class="btn-icon" aria-hidden="true">
+                    <use href="{% static 'img/svg/icons.svg' %}#plus"></use>
+                </svg>
 
-                    {% csrf_token %}
+                Novo funcionário
 
-                    <button type="submit">Excluir</button>
-                </form>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="7">Nenhum funcionário cadastrado.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if erro %}
+
+        <div class="alert-container">
+
+            <div class="alert alert-danger" role="alert">
+
+                <p class="alert-message">
+                    {{ erro }}
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <div class="table-container">
+
+        <table class="data-table"
+               aria-label="Funcionários cadastrados">
+
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">CPF</th>
+                    <th scope="col">Cargo</th>
+                    <th scope="col">Data de admissão</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for funcionario in funcionarios %}
+
+                    <tr>
+
+                        <td class="table-number">
+                            {{ funcionario.id }}
+                        </td>
+
+                        <td>{{ funcionario.nome }}</td>
+
+                        <td class="table-nowrap">
+                            {{ funcionario.cpf }}
+                        </td>
+
+                        <td>{{ funcionario.cargo }}</td>
+
+                        <td class="table-nowrap">
+                            {{ funcionario.data_admissao|date:"d/m/Y" }}
+                        </td>
+
+                        <td>
+
+                            {% if funcionario.ativo %}
+
+                                <span class="badge badge-success">
+                                    Ativo
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-neutral">
+                                    Inativo
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Editar funcionário -->
+                                <a href="{% url 'funcionarios:editar_funcionario' funcionario.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Editar funcionário"
+                                   aria-label="Editar {{ funcionario.nome }}">
+
+                                    <svg class="btn-icon"
+                                         aria-hidden="true">
+
+                                        <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
+
+                                    </svg>
+
+                                </a>
+
+                                <!-- Excluir funcionário -->
+                                <form method="POST"
+                                      action="{% url 'funcionarios:excluir_funcionario' funcionario.id %}"
+                                      data-confirm="Deseja realmente excluir este funcionário?">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            title="Excluir funcionário"
+                                            aria-label="Excluir {{ funcionario.nome }}">
+
+                                        <svg class="btn-icon"
+                                             aria-hidden="true">
+
+                                            <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
+
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="table-empty">
+                            Nenhum funcionário cadastrado.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 {% endblock body %}
