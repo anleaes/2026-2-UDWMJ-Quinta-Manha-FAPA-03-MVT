@@ -18,6 +18,19 @@ class EntradaEstoqueForm(forms.ModelForm):
             'custo_unitario',
         ]
 
+        widgets = {
+            'quantidade': forms.NumberInput(
+                attrs={
+                    'placeholder': 'Ex.: 50'
+                }
+            ),
+            'custo_unitario': forms.NumberInput(
+                attrs={
+                    'placeholder': 'R$ 0,00'
+                }
+            ),
+        }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['fornecedor'].queryset = Fornecedor.objects.filter(ativo=True)
@@ -26,3 +39,7 @@ class EntradaEstoqueForm(forms.ModelForm):
             estoque__isnull=False,
         )
         self.fields['funcionario'].queryset = Funcionario.objects.filter(ativo=True)
+
+        self.fields['fornecedor'].empty_label = 'Selecione o fornecedor'
+        self.fields['material'].empty_label = 'Selecione o material'
+        self.fields['funcionario'].empty_label = 'Selecione o funcionário'

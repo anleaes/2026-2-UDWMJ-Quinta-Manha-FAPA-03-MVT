@@ -1,21 +1,144 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Registrar Entrada - {{ block.super }}
+    Nova entrada de estoque - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
 
-<h2>Registrar Entrada de Estoque</h2>
+    <div class="page-header">
 
-<form method="POST">
-    {% csrf_token %}
+        <div>
+            <h1>Nova entrada de estoque</h1>
 
-    {{ form.as_p }}
+            <p class="page-description">
+                Registre o recebimento de um material.
+            </p>
+        </div>
 
-    <button type="submit">Registrar Entrada</button>
-</form>
+    </div>
 
-<a href="{% url 'entradas_estoque:listar_entradas' %}">Cancelar</a>
+    <form method="POST" class="form">
+
+        {% csrf_token %}
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2 class="card-title">
+                    Dados da entrada
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                {{ form.non_field_errors }}
+
+                <div class="form-grid">
+
+                    <!-- Fornecedor -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.fornecedor.id_for_label }}">
+                            Fornecedor
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.fornecedor }}
+                        {{ form.fornecedor.errors }}
+
+                    </div>
+
+                    <!-- Material -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.material.id_for_label }}">
+                            Material
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.material }}
+                        {{ form.material.errors }}
+
+                    </div>
+
+                    <!-- Funcionario responsavel -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.funcionario.id_for_label }}">
+                            Funcionário responsável
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.funcionario }}
+                        {{ form.funcionario.errors }}
+
+                    </div>
+
+                    <!-- Quantidade -->
+                    <div class="form-group">
+
+                        <label for="{{ form.quantidade.id_for_label }}">
+                            Quantidade
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.quantidade }}
+                        {{ form.quantidade.errors }}
+
+                    </div>
+
+                    <!-- Custo unitario -->
+                    <div class="form-group">
+
+                        <label for="{{ form.custo_unitario.id_for_label }}">
+                            Custo unitário
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.custo_unitario }}
+                        {{ form.custo_unitario.errors }}
+
+                    </div>
+
+                    <!-- Informacao sobre a entrada -->
+                    <div class="form-group form-full">
+
+                        <div class="alert alert-info" role="status">
+
+                            <p class="alert-message">
+                                A quantidade recebida será adicionada automaticamente ao estoque.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                <a href="{% url 'entradas_estoque:listar_entradas' %}"
+                   class="btn btn-neutral">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Registrar entrada
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
 
 {% endblock body %}
