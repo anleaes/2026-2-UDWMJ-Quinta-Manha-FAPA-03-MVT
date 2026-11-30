@@ -1,6 +1,7 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from django.db.models.deletion import ProtectedError
+from django.contrib import messages
 
 from .forms import MaterialPapelariaForm
 from .models import MaterialPapelaria
@@ -11,6 +12,7 @@ def adicionar_material(request):
         form = MaterialPapelariaForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
+            messages.success(request, 'Material cadastrado com sucesso!')
             return redirect('materiais_papelaria:listar_materiais')
     else:
         form = MaterialPapelariaForm()
@@ -33,6 +35,7 @@ def editar_material(request, id_material):
         form = MaterialPapelariaForm(request.POST, request.FILES, instance=material)
         if form.is_valid():
             form.save()
+            messages.success(request, 'Material atualizado com sucesso!')
             return redirect('materiais_papelaria:listar_materiais')
     else:
         form = MaterialPapelariaForm(instance=material)
@@ -57,5 +60,7 @@ def excluir_material(request, id_material):
                 'erro': 'Não é possível excluir um material que possui registros associados.',
             },
         )
+
+    messages.success(request, 'Material excluído com sucesso!')
 
     return redirect('materiais_papelaria:listar_materiais')
