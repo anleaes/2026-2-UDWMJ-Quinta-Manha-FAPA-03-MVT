@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.core.exceptions import ValidationError
+from django.contrib import messages
 
 from .forms import VendaForm
 from .models import Venda
@@ -15,6 +16,7 @@ def adicionar_venda(request):
 
         if form.is_valid():
             venda = form.save()
+            messages.success(request, 'Venda iniciada com sucesso!')
             return redirect('vendas:detalhar_venda', id_venda=venda.id)
     else:
         form = VendaForm()
@@ -46,7 +48,7 @@ def detalhar_venda(request, id_venda):
     }
 
     return render(request, template_name, context)
-    
+
 
 def editar_venda(request, id_venda):
     template_name = 'vendas/adicionar_venda.html'
@@ -67,6 +69,7 @@ def editar_venda(request, id_venda):
                     funcionario=form.cleaned_data['funcionario']
                 )
 
+                messages.success(request, 'Venda atualizada com sucesso!')
                 return redirect('vendas:detalhar_venda', id_venda=id_venda)
 
             except ValidationError as erro:
@@ -96,4 +99,5 @@ def cancelar_venda(request, id_venda):
 
         return render(request, template_name, context)
 
+    messages.success(request, 'Venda cancelada com sucesso!')
     return redirect('vendas:detalhar_venda', id_venda=id_venda)
