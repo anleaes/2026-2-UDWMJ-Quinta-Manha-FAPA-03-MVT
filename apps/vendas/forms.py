@@ -18,3 +18,6 @@ class VendaForm(forms.ModelForm):
         self.fields["funcionario"].queryset = (
             Funcionario.objects.filter(ativo=True)
         )
+
+        self.fields["comprador"].empty_label = "Selecione o comprador"
+        self.fields["funcionario"].empty_label = "Selecione o funcionário"
