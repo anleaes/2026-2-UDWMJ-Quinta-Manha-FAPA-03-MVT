@@ -1,54 +1,127 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     Entradas de Estoque - {{ block.super }}
 {% endblock title %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/estoque.css' %}">
+{% endblock extra_css %}
+
 {% block body %}
 
-<h2>Entradas de Estoque</h2>
+    {% include 'components/abas_estoque.html' %}
 
-<a href="{% url 'entradas_estoque:adicionar_entrada' %}">
-    Registrar nova entrada
-</a>
+    <div class="page-header">
 
-<br><br>
+        <div>
+            <h1>Controle de estoque</h1>
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Fornecedor</th>
-            <th>Material</th>
-            <th>Funcionário</th>
-            <th>Quantidade</th>
-            <th>Custo Unitário</th>
-            <th>Data da Entrada</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for entrada in entradas %}
-        <tr>
-            <td>{{ entrada.id }}</td>
-            <td>{{ entrada.fornecedor }}</td>
-            <td>{{ entrada.material }}</td>
-            <td>{{ entrada.funcionario }}</td>
-            <td>{{ entrada.quantidade }}</td>
-            <td>R$ {{ entrada.custo_unitario|floatformat:2 }}</td>
-            <td>{{ entrada.data_entrada|date:"d/m/Y H:i" }}</td>
-            <td>
-                <a href="{% url 'entradas_estoque:consultar_entrada' entrada.id %}">
-                    Consultar
-                </a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="8">Nenhuma entrada registrada.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+            <p class="page-description">
+                Gerencie os saldos e movimentações dos materiais.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="page-header">
+
+        <div>
+            <h2>Entradas registradas</h2>
+        </div>
+
+        <div class="page-actions">
+
+            <a href="{% url 'entradas_estoque:adicionar_entrada' %}"
+               class="btn btn-primary">
+
+                <svg class="btn-icon" aria-hidden="true">
+                    <use href="{% static 'img/svg/icons.svg' %}#plus"></use>
+                </svg>
+
+                Nova entrada
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table entradas-table"
+               aria-label="Entradas registradas de estoque">
+
+            <thead>
+                <tr>
+                    <th scope="col">Material</th>
+                    <th scope="col">Fornecedor</th>
+                    <th scope="col" class="table-center">Qtd.</th>
+                    <th scope="col" class="table-center">Custo unitário</th>
+                    <th scope="col">Data da entrada</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for entrada in entradas %}
+
+                    <tr>
+
+                        <td>{{ entrada.material }}</td>
+
+                        <td>{{ entrada.fornecedor }}</td>
+
+                        <td class="table-number table-center entrada-quantity">
+                            +{{ entrada.quantidade }}
+                        </td>
+
+                        <td class="table-number table-center">
+                            R$ {{ entrada.custo_unitario|floatformat:2 }}
+                        </td>
+
+                        <td class="table-nowrap">
+                            {{ entrada.data_entrada|date:"d/m/y H:i" }}
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Consultar entrada -->
+                                <a href="{% url 'entradas_estoque:consultar_entrada' entrada.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Consultar entrada"
+                                   aria-label="Consultar entrada de {{ entrada.material }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#eye"></use>
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="table-empty">
+                            Nenhuma entrada registrada.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 {% endblock body %}

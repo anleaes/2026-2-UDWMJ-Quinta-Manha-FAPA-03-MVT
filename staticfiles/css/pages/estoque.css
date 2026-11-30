@@ -90,6 +90,43 @@
     overflow-wrap: anywhere;
 }
 
+/* Tabela de entradas de estoque */
+.entradas-table {
+    min-width: 850px;
+}
+
+/* Largura da coluna de quantidade */
+.entradas-table th:nth-child(3) {
+    width: 100px;
+}
+
+/* Largura da coluna de custo unitario */
+.entradas-table th:nth-child(4) {
+    width: 140px;
+}
+
+/* Largura da coluna de data */
+.entradas-table th:nth-child(5) {
+    width: 180px;
+}
+
+/* Largura da coluna de acoes */
+.entradas-table th:nth-child(6) {
+    width: 80px;
+}
+
+/* Destaque da quantidade recebida */
+.data-table .entrada-quantity,
+.estoque-detail-quantity.entrada-quantity {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+/* Acoes da tabela de entradas */
+.entradas-table .table-actions {
+    flex-wrap: nowrap;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
 
