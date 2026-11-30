@@ -1,54 +1,145 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    {% if editando %}Editar Estoque{% else %}Cadastrar Estoque{% endif %} - {{ block.super }}
+    {% if editando %}
+        Editar estoque
+    {% else %}
+        Novo estoque
+    {% endif %} - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
-<br />
-<b>{% if editando %}Editar Configuração de Estoque{% else %}Cadastro de Estoque{% endif %}</b>
-<br />
-<br />
 
-<form action="" method="POST">
-    {% csrf_token %}
-
-    {% if form.non_field_errors %}
+    <div class="page-header">
         <div>
-            {% for error in form.non_field_errors %}
-                <p>{{ error }}</p>
-            {% endfor %}
+
+            {% if editando %}
+
+                <h1>Editar estoque</h1>
+
+            {% else %}
+
+                <h1>Novo estoque</h1>
+
+            {% endif %}
+
+            <p class="page-description">
+                Configure o estoque de um material cadastrado.
+            </p>
+
         </div>
-    {% endif %}
+    </div>
 
-    <label>Material</label>
-    <br />
-    {{ form.material }}
-    {% if form.material.errors %}
-        <div>{{ form.material.errors }}</div>
-    {% endif %}
-    <br />
-    <br />
+    <form method="POST" class="form">
 
-    <label>Estoque mínimo</label>
-    <br />
-    {{ form.estoque_minimo }}
-    {% if form.estoque_minimo.errors %}
-        <div>{{ form.estoque_minimo.errors }}</div>
-    {% endif %}
-    <br />
-    <br />
+        {% csrf_token %}
 
-    <label>Localização</label>
-    <br />
-    {{ form.localizacao }}
-    {% if form.localizacao.errors %}
-        <div>{{ form.localizacao.errors }}</div>
-    {% endif %}
-    <br />
-    <br />
+        <div class="card">
 
-    <button type="submit">Salvar</button>
-    <a href="{% url 'estoques:listar_estoques' %}">Cancelar</a>
-</form>
+            <div class="card-header">
+                <h2 class="card-title">
+                    Configuração do estoque
+                </h2>
+            </div>
+
+            <div class="card-body">
+
+                {{ form.non_field_errors }}
+
+                <div class="form-grid">
+
+                    <!-- Material -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.material.id_for_label }}">
+                            Material
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.material }}
+                        {{ form.material.errors }}
+
+                    </div>
+
+                    <!-- Estoque minimo -->
+                    <div class="form-group">
+
+                        <label for="{{ form.estoque_minimo.id_for_label }}">
+                            Estoque mínimo
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.estoque_minimo }}
+                        {{ form.estoque_minimo.errors }}
+
+                    </div>
+
+                    <!-- Localizacao -->
+                    <div class="form-group">
+
+                        <label for="{{ form.localizacao.id_for_label }}">
+                            Localização
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.localizacao }}
+                        {{ form.localizacao.errors }}
+
+                    </div>
+
+                    <!-- Informacao sobre o saldo -->
+                    <div class="form-group form-full">
+
+                        <div class="alert alert-info" role="status">
+
+                            <p class="alert-message">
+
+                                {% if editando %}
+
+                                    Quantidade atual: {{ estoque.quantidade }} unidades.
+                                    O saldo não pode ser editado aqui.
+
+                                {% else %}
+
+                                    A quantidade inicial do estoque será zero.
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                <a href="{% url 'estoques:listar_estoques' %}"
+                   class="btn btn-neutral">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+
+                    {% if editando %}
+                        Salvar alterações
+                    {% else %}
+                        Salvar estoque
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
+
 {% endblock body %}

@@ -1,34 +1,154 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Detalhes do Estoque - {{ block.super }}
+    Detalhes do estoque - {{ block.super }}
 {% endblock title %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/estoque.css' %}">
+{% endblock extra_css %}
+
 {% block body %}
-<br />
-<b>Detalhes do Estoque</b>
-<br />
-<br />
 
-<p><strong>ID:</strong> {{ estoque.id }}</p>
-<p><strong>Material:</strong> {{ estoque.material }}</p>
-<p><strong>Quantidade disponível:</strong> {{ estoque.quantidade }}</p>
-<p><strong>Estoque mínimo:</strong> {{ estoque.estoque_minimo }}</p>
-<p><strong>Localização:</strong> {{ estoque.localizacao }}</p>
-<p>
-    <strong>Situação:</strong>
-    {% if estoque.quantidade < estoque.estoque_minimo %}
-        <strong>Abaixo do estoque mínimo</strong>
-    {% else %}
-        Estoque normal
-    {% endif %}
-</p>
-<p><strong>Última atualização:</strong> {{ estoque.ultima_atualizacao }}</p>
+    <div class="page-header">
 
-<br />
-<a href="{% url 'estoques:editar_estoque' estoque.id %}">Editar</a> |
-{% if estoque.material.ativo %}
-    <a href="{% url 'ajustes_estoque:adicionar_ajuste_estoque' estoque.id %}">Ajustar</a> |
-{% endif %}
-<a href="{% url 'estoques:listar_estoques' %}">Voltar para a lista</a>
+        <div>
+            <h1>Detalhes do estoque</h1>
+
+            <p class="page-description">
+                Consulte a quantidade disponível e a configuração.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header estoque-detail-header">
+
+            <div class="estoque-material">
+
+                <div class="card-icon">
+
+                    <svg aria-hidden="true">
+                        <use href="{% static 'img/svg/icons.svg' %}#package"></use>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2 class="card-title">
+                        {{ estoque.material.nome_comercial }}
+                    </h2>
+
+                    <p class="card-description">
+                        Código: {{ estoque.material.codigo_interno }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% if estoque.quantidade < estoque.estoque_minimo %}
+
+                <span class="badge badge-danger">
+                    Abaixo do mínimo
+                </span>
+
+            {% else %}
+
+                <span class="badge badge-success">
+                    Normal
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="estoque-detail-grid">
+
+                <!-- Quantidade disponivel -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Quantidade disponível
+                    </span>
+
+                    <strong class="estoque-detail-quantity">
+                        {{ estoque.quantidade }} un.
+                    </strong>
+
+                </div>
+
+                <!-- Estoque minimo -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Estoque mínimo
+                    </span>
+
+                    <strong class="estoque-detail-quantity">
+                        {{ estoque.estoque_minimo }} un.
+                    </strong>
+
+                </div>
+
+                <!-- Localizacao -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Localização
+                    </span>
+
+                    <strong class="estoque-detail-value">
+                        {{ estoque.localizacao }}
+                    </strong>
+
+                </div>
+
+                <!-- Ultima atualizacao -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Última atualização
+                    </span>
+
+                    <strong class="estoque-detail-value">
+                        {{ estoque.ultima_atualizacao|date:"d/m/Y" }}
+                        —
+                        {{ estoque.ultima_atualizacao|date:"H:i" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer card-footer-split">
+
+            <a href="{% url 'estoques:listar_estoques' %}"
+               class="btn btn-neutral">
+                Voltar
+            </a>
+
+            <a href="{% url 'estoques:editar_estoque' estoque.id %}"
+               class="btn btn-primary">
+
+                <svg class="btn-icon" aria-hidden="true">
+                    <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
+                </svg>
+
+                Editar estoque
+
+            </a>
+
+        </div>
+
+    </div>
+
 {% endblock body %}
