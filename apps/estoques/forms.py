@@ -23,20 +23,3 @@ class EstoqueForm(forms.ModelForm):
         # na edição de um estoque, o campo material deve ser desabilitado para evitar alterações
         if self.instance and self.instance.pk:
             self.fields['material'].disabled = True
-
-
-class MovimentarEstoqueForm(forms.Form):
-    OPERACOES = [
-        ('adicionar', 'Adicionar quantidade'),
-        ('retirar', 'Retirar quantidade'),
-    ]
-
-    operacao = forms.ChoiceField(
-        choices=OPERACOES,
-        label='Tipo de operação'
-    )
-
-    quantidade = forms.IntegerField(
-        min_value=0,
-        label='Quantidade'
-    )
