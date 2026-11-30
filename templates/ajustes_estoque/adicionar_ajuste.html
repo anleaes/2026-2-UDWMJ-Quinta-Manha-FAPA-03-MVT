@@ -1,108 +1,236 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Registrar Ajuste - {{ block.super }}
+    Novo ajuste de estoque - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
 
-<h2>Registrar ajuste de estoque</h2>
+    <div class="page-header">
 
-<form method="POST" id="form_ajuste">
-    {% csrf_token %}
+        <div>
+            <h1>Novo ajuste de estoque</h1>
 
-    {{ form.as_p }}
+            <p class="page-description">
+                Corrija a quantidade disponível de um material.
+            </p>
+        </div>
 
-    <p>
-        <strong>Saldo atual:</strong>
-        <span id="saldo_atual">Selecione um material.</span>
-    </p>
+    </div>
 
-    <p>
-        <strong>Prévia da diferença:</strong>
-        <span id="diferenca_preview">—</span>
-    </p>
+    <form method="POST" id="form_ajuste" class="form">
 
-    <p>
-        A prévia usa o saldo atual.
-        O cálculo definitivo será feito ao registrar o ajuste.
-    </p>
+        {% csrf_token %}
 
-    <button type="submit" id="btn_registrar">
-        Registrar ajuste
-    </button>
-</form>
+        <div class="card">
 
-{% if estoque %}
-    <a href="{% url 'estoques:listar_estoques' %}">Cancelar</a>
-{% else %}
-    <a href="{% url 'ajustes_estoque:listar_ajustes' %}">Cancelar</a>
-{% endif %}
+            <div class="card-header">
 
-{{ saldos_estoque|json_script:"saldos-estoque" }}
+                <h2 class="card-title">
+                    Dados do ajuste
+                </h2>
 
-<script>
-    const saldosEstoque = JSON.parse(
-        document.getElementById('saldos-estoque').textContent
-    );
+            </div>
 
-    const materialSelect = document.getElementById('id_material');
-    const quantidadeInput = document.getElementById('id_quantidade_contada');
-    const saldoAtual = document.getElementById('saldo_atual');
-    const diferencaPreview = document.getElementById('diferenca_preview');
+            <div class="card-body">
 
-    const formAjuste = document.getElementById('form_ajuste');
-    const btnRegistrar = document.getElementById('btn_registrar');
+                {{ form.non_field_errors }}
 
-    function atualizarPrevia() {
-        const materialId = materialSelect.value;
+                <div class="form-grid">
 
-        if (!materialId || saldosEstoque[materialId] === undefined) {
-            saldoAtual.textContent = 'Selecione um material.';
-            diferencaPreview.textContent = '—';
-            return;
+                    <!-- Material -->
+                    <div class="form-group">
+
+                        <label for="{{ form.material.id_for_label }}">
+                            Material
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.material }}
+                        {{ form.material.errors }}
+
+                    </div>
+
+                    <!-- Funcionario responsavel -->
+                    <div class="form-group">
+
+                        <label for="{{ form.funcionario.id_for_label }}">
+                            Funcionário responsável
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.funcionario }}
+                        {{ form.funcionario.errors }}
+
+                    </div>
+
+                    <!-- Saldo atual -->
+                    <div class="form-group">
+
+                        <label for="saldo_atual">
+                            Saldo atual
+                        </label>
+
+                        <output id="saldo_atual" class="form-control">
+                            Selecione um material.
+                        </output>
+
+                    </div>
+
+                    <!-- Quantidade contada -->
+                    <div class="form-group">
+
+                        <label for="{{ form.quantidade_contada.id_for_label }}">
+                            Quantidade contada
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.quantidade_contada }}
+                        {{ form.quantidade_contada.errors }}
+
+                    </div>
+
+                    <!-- Previa da diferenca -->
+                    <div class="form-group form-full">
+
+                        <div class="alert alert-info">
+
+                            <p class="alert-message">
+
+                                <strong>Prévia da diferença:</strong>
+
+                                <span id="diferenca_preview" aria-live="polite">
+                                    —
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                        <p class="form-help">
+                            A prévia usa o saldo atual.
+                            O cálculo definitivo será feito ao registrar o ajuste.
+                        </p>
+
+                    </div>
+
+                    <!-- Motivo do ajuste -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.motivo.id_for_label }}">
+                            Motivo do ajuste
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.motivo }}
+                        {{ form.motivo.errors }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                {% if estoque %}
+
+                    <a href="{% url 'estoques:listar_estoques' %}"
+                       class="btn btn-neutral">
+                        Cancelar
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'ajustes_estoque:listar_ajustes' %}"
+                       class="btn btn-neutral">
+                        Cancelar
+                    </a>
+
+                {% endif %}
+
+                <button type="submit"
+                        id="btn_registrar"
+                        class="btn btn-primary">
+
+                    Registrar ajuste
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
+
+    {{ saldos_estoque|json_script:"saldos-estoque" }}
+
+    <script>
+        const saldosEstoque = JSON.parse(
+            document.getElementById('saldos-estoque').textContent
+        );
+
+        const materialSelect = document.getElementById('id_material');
+        const quantidadeInput = document.getElementById('id_quantidade_contada');
+        const saldoAtual = document.getElementById('saldo_atual');
+        const diferencaPreview = document.getElementById('diferenca_preview');
+
+        const formAjuste = document.getElementById('form_ajuste');
+        const btnRegistrar = document.getElementById('btn_registrar');
+
+        function atualizarPrevia() {
+            const materialId = materialSelect.value;
+
+            if (!materialId || saldosEstoque[materialId] === undefined) {
+                saldoAtual.textContent = 'Selecione um material.';
+                diferencaPreview.textContent = '—';
+                return;
+            }
+
+            const saldo = Number(saldosEstoque[materialId]);
+            saldoAtual.textContent = `${saldo} unidade(s)`;
+
+            if (quantidadeInput.value === '') {
+                diferencaPreview.textContent = 'Informe a quantidade contada.';
+                return;
+            }
+
+            const quantidade = Number(quantidadeInput.value);
+
+            if (!Number.isInteger(quantidade) || quantidade < 0) {
+                diferencaPreview.textContent = 'Quantidade inválida.';
+                return;
+            }
+
+            const diferenca = quantidade - saldo;
+
+            diferencaPreview.textContent =
+                diferenca > 0 ? `+${diferenca}` : diferenca;
         }
 
-        const saldo = Number(saldosEstoque[materialId]);
-        saldoAtual.textContent = `${saldo} unidade(s)`;
+        materialSelect.addEventListener('change', atualizarPrevia);
+        quantidadeInput.addEventListener('input', atualizarPrevia);
 
-        if (quantidadeInput.value === '') {
-            diferencaPreview.textContent = 'Informe a quantidade contada.';
-            return;
-        }
+        formAjuste.addEventListener('submit', function(event) {
+            if (btnRegistrar.disabled) {
+                event.preventDefault();
+                return;
+            }
 
-        const quantidade = Number(quantidadeInput.value);
+            btnRegistrar.disabled = true;
+            btnRegistrar.textContent = 'Registrando...';
+        });
 
-        if (!Number.isInteger(quantidade) || quantidade < 0) {
-            diferencaPreview.textContent = 'Quantidade inválida.';
-            return;
-        }
+        window.addEventListener('pageshow', function() {
+            btnRegistrar.disabled = false;
+            btnRegistrar.textContent = 'Registrar ajuste';
+        });
 
-        const diferenca = quantidade - saldo;
-
-        diferencaPreview.textContent =
-            diferenca > 0 ? `+${diferenca}` : diferenca;
-    }
-
-    materialSelect.addEventListener('change', atualizarPrevia);
-    quantidadeInput.addEventListener('input', atualizarPrevia);
-
-    formAjuste.addEventListener('submit', function(event) {
-        if (btnRegistrar.disabled) {
-            event.preventDefault();
-            return;
-        }
-
-        btnRegistrar.disabled = true;
-        btnRegistrar.textContent = 'Registrando...';
-    });
-
-    window.addEventListener('pageshow', function() {
-        btnRegistrar.disabled = false;
-        btnRegistrar.textContent = 'Registrar ajuste';
-    });
-
-    atualizarPrevia();
-</script>
+        atualizarPrevia();
+    </script>
 
 {% endblock body %}
