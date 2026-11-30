@@ -17,14 +17,14 @@
 
                 <h1>Editar funcionário</h1>
                 <p class="page-description">
-                    Atualize os dados do funcionário cadastrado.
+                    Atualize os dados cadastrados.
                 </p>
 
             {% else %}
 
                 <h1>Novo funcionário</h1>
                 <p class="page-description">
-                    Preencha os dados para cadastrar um funcionário.
+                    Preencha os dados para cadastrar.
                 </p>
 
             {% endif %}
@@ -90,7 +90,7 @@
                     </div>
 
                     <!-- Data de admissão -->
-                    <div class="form-group">
+                    <div class="form-group form-full">
 
                         <label for="{{ form.data_admissao.id_for_label }}">
                             Data de admissão
@@ -106,11 +106,13 @@
                     <div class="form-group form-full">
 
                         <div class="form-check">
+
                             {{ form.ativo }}
 
                             <label for="{{ form.ativo.id_for_label }}">
                                 Funcionário ativo
                             </label>
+
                         </div>
 
                         {{ form.ativo.errors }}
