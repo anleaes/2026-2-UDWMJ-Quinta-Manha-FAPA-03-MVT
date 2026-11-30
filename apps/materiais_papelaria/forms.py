@@ -10,6 +10,34 @@ class MaterialPapelariaForm(forms.ModelForm):
         model = MaterialPapelaria
         fields = '__all__'
 
+        widgets = {
+            'codigo_interno': forms.TextInput(
+                attrs={
+                    'placeholder': 'Ex.: MAT001'
+                }
+            ),
+
+            'nome_comercial': forms.TextInput(
+                attrs={
+                    'placeholder': 'Informe o nome comercial'
+                }
+            ),
+
+            'preco_venda': forms.NumberInput(
+                attrs={
+                    'placeholder': '0,00',
+                    'inputmode': 'decimal'
+                }
+            ),
+
+            'imagem_material': forms.FileInput(
+                attrs={
+                    'accept': 'image/*',
+                    'data-material-image-input': ''
+                }
+            )
+        }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -22,3 +50,6 @@ class MaterialPapelariaForm(forms.ModelForm):
             Marca.objects.filter(ativo=True) |
             Marca.objects.filter(pk=self.instance.marca_id)
         )
+
+        self.fields['grupo'].empty_label = 'Selecione'
+        self.fields['marca'].empty_label = 'Selecione'
