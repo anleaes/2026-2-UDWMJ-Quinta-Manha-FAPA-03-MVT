@@ -1,108 +1,226 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Registrar Ajuste - {{ block.super }}
+    Novo ajuste de estoque - {{ block.super }}
 {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/estoque.css' %}">
+{% endblock extra_css %}
 
 {% block body %}
 
-<h2>Registrar ajuste de estoque</h2>
+    <div class="page-header">
 
-<form method="POST" id="form_ajuste">
-    {% csrf_token %}
+        <div>
+            <h1>Novo ajuste de estoque</h1>
 
-    {{ form.as_p }}
+            <p class="page-description">
+                Corrija a quantidade disponível de um material.
+            </p>
+        </div>
 
-    <p>
-        <strong>Saldo atual:</strong>
-        <span id="saldo_atual">Selecione um material.</span>
-    </p>
+    </div>
 
-    <p>
-        <strong>Prévia da diferença:</strong>
-        <span id="diferenca_preview">—</span>
-    </p>
+    <form method="POST" id="form_ajuste" class="form">
 
-    <p>
-        A prévia usa o saldo atual.
-        O cálculo definitivo será feito ao registrar o ajuste.
-    </p>
+        {% csrf_token %}
 
-    <button type="submit" id="btn_registrar">
-        Registrar ajuste
-    </button>
-</form>
+        <div class="card">
 
-{% if estoque %}
-    <a href="{% url 'estoques:listar_estoques' %}">Cancelar</a>
-{% else %}
-    <a href="{% url 'ajustes_estoque:listar_ajustes' %}">Cancelar</a>
-{% endif %}
+            <div class="card-header">
 
-{{ saldos_estoque|json_script:"saldos-estoque" }}
+                <h2 class="card-title">
+                    Dados do ajuste
+                </h2>
 
-<script>
-    const saldosEstoque = JSON.parse(
-        document.getElementById('saldos-estoque').textContent
-    );
+            </div>
 
-    const materialSelect = document.getElementById('id_material');
-    const quantidadeInput = document.getElementById('id_quantidade_contada');
-    const saldoAtual = document.getElementById('saldo_atual');
-    const diferencaPreview = document.getElementById('diferenca_preview');
+            <div class="card-body">
 
-    const formAjuste = document.getElementById('form_ajuste');
-    const btnRegistrar = document.getElementById('btn_registrar');
+                {{ form.non_field_errors }}
 
-    function atualizarPrevia() {
-        const materialId = materialSelect.value;
+                <div class="form-grid">
 
-        if (!materialId || saldosEstoque[materialId] === undefined) {
-            saldoAtual.textContent = 'Selecione um material.';
-            diferencaPreview.textContent = '—';
-            return;
-        }
+                    <!-- Material -->
+                    <div class="form-group">
 
-        const saldo = Number(saldosEstoque[materialId]);
-        saldoAtual.textContent = `${saldo} unidade(s)`;
+                        <label for="{{ form.material.id_for_label }}">
+                            Material
+                            <span class="form-required">*</span>
+                        </label>
 
-        if (quantidadeInput.value === '') {
-            diferencaPreview.textContent = 'Informe a quantidade contada.';
-            return;
-        }
+                        {{ form.material }}
+                        {{ form.material.errors }}
 
-        const quantidade = Number(quantidadeInput.value);
+                    </div>
 
-        if (!Number.isInteger(quantidade) || quantidade < 0) {
-            diferencaPreview.textContent = 'Quantidade inválida.';
-            return;
-        }
+                    <!-- Funcionario responsavel -->
+                    <div class="form-group">
 
-        const diferenca = quantidade - saldo;
+                        <label for="{{ form.funcionario.id_for_label }}">
+                            Funcionário responsável
+                            <span class="form-required">*</span>
+                        </label>
 
-        diferencaPreview.textContent =
-            diferenca > 0 ? `+${diferenca}` : diferenca;
-    }
+                        {{ form.funcionario }}
+                        {{ form.funcionario.errors }}
 
-    materialSelect.addEventListener('change', atualizarPrevia);
-    quantidadeInput.addEventListener('input', atualizarPrevia);
+                    </div>
 
-    formAjuste.addEventListener('submit', function(event) {
-        if (btnRegistrar.disabled) {
-            event.preventDefault();
-            return;
-        }
+                    <!-- Saldo atual -->
+                    <div class="form-group">
 
-        btnRegistrar.disabled = true;
-        btnRegistrar.textContent = 'Registrando...';
-    });
+                        <label for="saldo_atual">
+                            Saldo atual
+                        </label>
 
-    window.addEventListener('pageshow', function() {
-        btnRegistrar.disabled = false;
-        btnRegistrar.textContent = 'Registrar ajuste';
-    });
+                        <output id="saldo_atual"
+                                class="form-control ajuste-current-balance">
+                            Selecione um material.
+                        </output>
 
-    atualizarPrevia();
-</script>
+                    </div>
+
+                    <!-- Quantidade contada -->
+                    <div class="form-group">
+
+                        <label for="{{ form.quantidade_contada.id_for_label }}">
+                            Quantidade contada
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.quantidade_contada }}
+                        {{ form.quantidade_contada.errors }}
+
+                    </div>
+
+                    <!-- Previa da diferenca -->
+                    <div class="form-group form-full">
+
+                        <div class="ajuste-preview">
+
+                            <h3 class="ajuste-preview-title">
+                                Prévia do ajuste
+                            </h3>
+
+                            <div class="ajuste-preview-grid">
+
+                                <div class="ajuste-preview-item">
+
+                                    <span class="ajuste-preview-label">
+                                        Anterior
+                                    </span>
+
+                                    <strong id="quantidade_anterior_preview"
+                                            class="ajuste-preview-value">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="ajuste-preview-item">
+
+                                    <span class="ajuste-preview-label">
+                                        Novo saldo
+                                    </span>
+
+                                    <strong id="novo_saldo_preview"
+                                            class="ajuste-preview-value">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="ajuste-preview-item">
+
+                                    <span class="ajuste-preview-label">
+                                        Diferença
+                                    </span>
+
+                                    <strong id="diferenca_preview"
+                                            class="ajuste-preview-value ajuste-neutral"
+                                            aria-live="polite">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <p id="ajuste_preview_status"
+                               class="form-help"
+                               role="status">
+                                Selecione um material.
+                            </p>
+
+                        </div>
+
+                        <p class="form-help">
+                            A prévia usa o saldo atual.
+                            O cálculo definitivo será feito ao registrar o ajuste.
+                        </p>
+
+                    </div>
+
+                    <!-- Motivo do ajuste -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.motivo.id_for_label }}">
+                            Motivo do ajuste
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.motivo }}
+                        {{ form.motivo.errors }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                {% if estoque %}
+
+                    <a href="{% url 'estoques:listar_estoques' %}"
+                       class="btn btn-neutral">
+                        Cancelar
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'ajustes_estoque:listar_ajustes' %}"
+                       class="btn btn-neutral">
+                        Cancelar
+                    </a>
+
+                {% endif %}
+
+                <button type="submit"
+                        id="btn_registrar"
+                        class="btn btn-primary">
+
+                    Registrar ajuste
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
+
+    {{ saldos_estoque|json_script:"saldos-estoque" }}
 
 {% endblock body %}
+
+{% block extra_js %}
+    <script type="module" src="{% static 'js/pages/ajustes.js' %}"></script>
+{% endblock extra_js %}

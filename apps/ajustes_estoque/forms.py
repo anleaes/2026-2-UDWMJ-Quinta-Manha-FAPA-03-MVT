@@ -9,10 +9,14 @@ class AjusteEstoqueForm(forms.ModelForm):
     quantidade_contada = forms.IntegerField(
         min_value=0,
         label='Quantidade Contada',
+        widget=forms.NumberInput(attrs={'placeholder': 'Ex.: 48'}),
     )
     motivo = forms.CharField(
         strip=True,
-        widget=forms.Textarea(attrs={'rows': 3}),
+        widget=forms.Textarea(attrs={
+            'rows': 3,
+            'placeholder': 'Informe o motivo da correção de estoque.',
+        }),
         label='Motivo',
     )
 
@@ -32,6 +36,9 @@ class AjusteEstoqueForm(forms.ModelForm):
             estoque__isnull=False,
         )
         self.fields['funcionario'].queryset = Funcionario.objects.filter(ativo=True)
+
+        self.fields['material'].empty_label = 'Selecione o material'
+        self.fields['funcionario'].empty_label = 'Selecione o funcionário'
 
         if material is not None:
             self.initial['material'] = material.pk

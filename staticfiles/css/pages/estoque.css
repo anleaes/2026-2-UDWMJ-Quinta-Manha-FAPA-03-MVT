@@ -127,6 +127,172 @@
     flex-wrap: nowrap;
 }
 
+/* Tabela de ajustes de estoque */
+.ajustes-table {
+    min-width: 950px;
+}
+
+/* Largura da coluna de quantidade anterior */
+.ajustes-table th:nth-child(2) {
+    width: 100px;
+}
+
+/* Largura da coluna de quantidade contada */
+.ajustes-table th:nth-child(3) {
+    width: 100px;
+}
+
+/* Largura da coluna de diferenca */
+.ajustes-table th:nth-child(4) {
+    width: 110px;
+}
+
+/* Largura da coluna de data */
+.ajustes-table th:nth-child(6) {
+    width: 180px;
+}
+
+/* Largura da coluna de acoes */
+.ajustes-table th:nth-child(7) {
+    width: 80px;
+}
+
+/* Diferenca positiva */
+.ajuste-positive {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+/* Diferenca negativa */
+.ajuste-negative {
+    color: var(--color-danger);
+    font-weight: 600;
+}
+
+/* Diferenca neutra */
+.ajuste-neutral {
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+/* Motivo resumido do ajuste */
+.ajuste-reason {
+    overflow-wrap: anywhere;
+}
+
+/* Acoes da tabela de ajustes */
+.ajustes-table .table-actions {
+    flex-wrap: nowrap;
+}
+
+/* Campo informativo do saldo atual */
+.form-control.ajuste-current-balance {
+    display: flex;
+    align-items: center;
+
+    background-color: var(--color-background);
+    color: var(--color-text-muted);
+}
+
+/* Painel de previa do ajuste */
+.ajuste-preview {
+    padding: var(--spacing-lg);
+
+    background-color: var(--color-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+/* Titulo da previa */
+.ajuste-preview-title {
+    margin-bottom: var(--spacing-md);
+
+    color: var(--color-primary);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+/* Distribuicao dos indicadores */
+.ajuste-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Agrupamento dos indicadores */
+.ajuste-preview-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    min-width: 0;
+    text-align: center;
+}
+
+/* Identificacao dos indicadores */
+.ajuste-preview-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Valores dos indicadores */
+.ajuste-preview-value {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+/* Mensagens auxiliares da previa */
+#ajuste_preview_status {
+    margin-top: var(--spacing-md);
+}
+
+#ajuste_preview_status:empty {
+    display: none;
+}
+
+/* Conteudo dos detalhes do ajuste */
+.ajuste-detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+
+    padding-bottom: var(--spacing-2xl);
+}
+
+/* Alinhamento dos indicadores da consulta */
+.ajuste-detail-summary .ajuste-preview-item {
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* Identificacao do motivo */
+.ajuste-detail-label {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+/* Motivo completo do ajuste */
+.ajuste-detail-reason {
+    min-height: 64px;
+    padding: var(--spacing-md);
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    font-size: var(--font-size-sm);
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
 
@@ -140,6 +306,10 @@
 @media (max-width: 480px) {
 
     .estoque-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ajuste-preview-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 
