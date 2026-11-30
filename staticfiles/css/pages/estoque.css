@@ -144,3 +144,62 @@
     }
 
 }
+
+
+/* Tabela de ajustes de estoque */
+.ajustes-table {
+    min-width: 950px;
+}
+
+/* Largura da coluna de quantidade anterior */
+.ajustes-table th:nth-child(2) {
+    width: 100px;
+}
+
+/* Largura da coluna de quantidade contada */
+.ajustes-table th:nth-child(3) {
+    width: 100px;
+}
+
+/* Largura da coluna de diferenca */
+.ajustes-table th:nth-child(4) {
+    width: 110px;
+}
+
+/* Largura da coluna de data */
+.ajustes-table th:nth-child(6) {
+    width: 180px;
+}
+
+/* Largura da coluna de acoes */
+.ajustes-table th:nth-child(7) {
+    width: 80px;
+}
+
+/* Diferenca positiva */
+.ajuste-positive {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+/* Diferenca negativa */
+.ajuste-negative {
+    color: var(--color-danger);
+    font-weight: 600;
+}
+
+/* Diferenca neutra */
+.ajuste-neutral {
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+/* Motivo resumido do ajuste */
+.ajuste-reason {
+    overflow-wrap: anywhere;
+}
+
+/* Acoes da tabela de ajustes */
+.ajustes-table .table-actions {
+    flex-wrap: nowrap;
+}
