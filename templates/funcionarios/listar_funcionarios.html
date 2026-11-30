@@ -13,7 +13,7 @@
             <h1>Funcionários</h1>
 
             <p class="page-description">
-                Gerencie os funcionários cadastrados no sistema.
+                Gerencie os registros cadastrados no sistema.
             </p>
         </div>
 
@@ -57,11 +57,10 @@
 
             <thead>
                 <tr>
-                    <th scope="col">ID</th>
                     <th scope="col">Nome</th>
                     <th scope="col">CPF</th>
                     <th scope="col">Cargo</th>
-                    <th scope="col">Data de admissão</th>
+                    <th scope="col">Admissão</th>
                     <th scope="col">Status</th>
                     <th scope="col">Ações</th>
                 </tr>
@@ -72,10 +71,6 @@
                 {% for funcionario in funcionarios %}
 
                     <tr>
-
-                        <td class="table-number">
-                            {{ funcionario.id }}
-                        </td>
 
                         <td>{{ funcionario.nome }}</td>
 
@@ -117,9 +112,7 @@
                                    title="Editar funcionário"
                                    aria-label="Editar {{ funcionario.nome }}">
 
-                                    <svg class="btn-icon"
-                                         aria-hidden="true">
-
+                                    <svg class="btn-icon" aria-hidden="true">
                                         <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
 
                                     </svg>
@@ -138,9 +131,7 @@
                                             title="Excluir funcionário"
                                             aria-label="Excluir {{ funcionario.nome }}">
 
-                                        <svg class="btn-icon"
-                                             aria-hidden="true">
-
+                                        <svg class="btn-icon" aria-hidden="true">
                                             <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
 
                                         </svg>
@@ -158,7 +149,7 @@
                 {% empty %}
 
                     <tr>
-                        <td colspan="7" class="table-empty">
+                        <td colspan="6" class="table-empty">
                             Nenhum funcionário cadastrado.
                         </td>
                     </tr>
