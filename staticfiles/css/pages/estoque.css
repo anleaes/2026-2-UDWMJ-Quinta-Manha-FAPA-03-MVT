@@ -127,25 +127,6 @@
     flex-wrap: nowrap;
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
-
-    .estoque-detail-grid {
-        gap: var(--spacing-lg);
-    }
-
-}
-
-/* Adaptacao para smartphones menores */
-@media (max-width: 480px) {
-
-    .estoque-detail-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-}
-
-
 /* Tabela de ajustes de estoque */
 .ajustes-table {
     min-width: 950px;
@@ -202,4 +183,95 @@
 /* Acoes da tabela de ajustes */
 .ajustes-table .table-actions {
     flex-wrap: nowrap;
+}
+
+/* Campo informativo do saldo atual */
+.form-control.ajuste-current-balance {
+    display: flex;
+    align-items: center;
+
+    background-color: var(--color-background);
+    color: var(--color-text-muted);
+}
+
+/* Painel de previa do ajuste */
+.ajuste-preview {
+    padding: var(--spacing-lg);
+
+    background-color: var(--color-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+}
+
+/* Titulo da previa */
+.ajuste-preview-title {
+    margin-bottom: var(--spacing-md);
+
+    color: var(--color-primary);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+}
+
+/* Distribuicao dos indicadores */
+.ajuste-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Agrupamento dos indicadores */
+.ajuste-preview-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    min-width: 0;
+    text-align: center;
+}
+
+/* Identificacao dos indicadores */
+.ajuste-preview-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Valores dos indicadores */
+.ajuste-preview-value {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+/* Mensagens auxiliares da previa */
+#ajuste_preview_status {
+    margin-top: var(--spacing-md);
+}
+
+#ajuste_preview_status:empty {
+    display: none;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .estoque-detail-grid {
+        gap: var(--spacing-lg);
+    }
+
+}
+
+/* Adaptacao para smartphones menores */
+@media (max-width: 480px) {
+
+    .estoque-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ajuste-preview-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
 }

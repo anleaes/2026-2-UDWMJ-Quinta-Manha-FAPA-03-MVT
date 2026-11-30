@@ -1,8 +1,13 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     Novo ajuste de estoque - {{ block.super }}
 {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/estoque.css' %}">
+{% endblock extra_css %}
 
 {% block body %}
 
@@ -71,7 +76,8 @@
                             Saldo atual
                         </label>
 
-                        <output id="saldo_atual" class="form-control">
+                        <output id="saldo_atual"
+                                class="form-control ajuste-current-balance">
                             Selecione um material.
                         </output>
 
@@ -93,16 +99,60 @@
                     <!-- Previa da diferenca -->
                     <div class="form-group form-full">
 
-                        <div class="alert alert-info">
+                        <div class="ajuste-preview">
 
-                            <p class="alert-message">
+                            <h3 class="ajuste-preview-title">
+                                Prévia do ajuste
+                            </h3>
 
-                                <strong>Prévia da diferença:</strong>
+                            <div class="ajuste-preview-grid">
 
-                                <span id="diferenca_preview" aria-live="polite">
-                                    —
-                                </span>
+                                <div class="ajuste-preview-item">
 
+                                    <span class="ajuste-preview-label">
+                                        Anterior
+                                    </span>
+
+                                    <strong id="quantidade_anterior_preview"
+                                            class="ajuste-preview-value">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="ajuste-preview-item">
+
+                                    <span class="ajuste-preview-label">
+                                        Novo saldo
+                                    </span>
+
+                                    <strong id="novo_saldo_preview"
+                                            class="ajuste-preview-value">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                                <div class="ajuste-preview-item">
+
+                                    <span class="ajuste-preview-label">
+                                        Diferença
+                                    </span>
+
+                                    <strong id="diferenca_preview"
+                                            class="ajuste-preview-value ajuste-neutral"
+                                            aria-live="polite">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <p id="ajuste_preview_status"
+                               class="form-help"
+                               role="status">
+                                Selecione um material.
                             </p>
 
                         </div>
@@ -169,68 +219,8 @@
 
     {{ saldos_estoque|json_script:"saldos-estoque" }}
 
-    <script>
-        const saldosEstoque = JSON.parse(
-            document.getElementById('saldos-estoque').textContent
-        );
-
-        const materialSelect = document.getElementById('id_material');
-        const quantidadeInput = document.getElementById('id_quantidade_contada');
-        const saldoAtual = document.getElementById('saldo_atual');
-        const diferencaPreview = document.getElementById('diferenca_preview');
-
-        const formAjuste = document.getElementById('form_ajuste');
-        const btnRegistrar = document.getElementById('btn_registrar');
-
-        function atualizarPrevia() {
-            const materialId = materialSelect.value;
-
-            if (!materialId || saldosEstoque[materialId] === undefined) {
-                saldoAtual.textContent = 'Selecione um material.';
-                diferencaPreview.textContent = '—';
-                return;
-            }
-
-            const saldo = Number(saldosEstoque[materialId]);
-            saldoAtual.textContent = `${saldo} unidade(s)`;
-
-            if (quantidadeInput.value === '') {
-                diferencaPreview.textContent = 'Informe a quantidade contada.';
-                return;
-            }
-
-            const quantidade = Number(quantidadeInput.value);
-
-            if (!Number.isInteger(quantidade) || quantidade < 0) {
-                diferencaPreview.textContent = 'Quantidade inválida.';
-                return;
-            }
-
-            const diferenca = quantidade - saldo;
-
-            diferencaPreview.textContent =
-                diferenca > 0 ? `+${diferenca}` : diferenca;
-        }
-
-        materialSelect.addEventListener('change', atualizarPrevia);
-        quantidadeInput.addEventListener('input', atualizarPrevia);
-
-        formAjuste.addEventListener('submit', function(event) {
-            if (btnRegistrar.disabled) {
-                event.preventDefault();
-                return;
-            }
-
-            btnRegistrar.disabled = true;
-            btnRegistrar.textContent = 'Registrando...';
-        });
-
-        window.addEventListener('pageshow', function() {
-            btnRegistrar.disabled = false;
-            btnRegistrar.textContent = 'Registrar ajuste';
-        });
-
-        atualizarPrevia();
-    </script>
-
 {% endblock body %}
+
+{% block extra_js %}
+    <script type="module" src="{% static 'js/pages/ajustes.js' %}"></script>
+{% endblock extra_js %}
