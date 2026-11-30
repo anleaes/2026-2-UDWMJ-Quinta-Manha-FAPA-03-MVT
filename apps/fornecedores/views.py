@@ -3,6 +3,7 @@ from django.views.decorators.http import require_POST
 from .models import Fornecedor
 from .forms import FornecedorForm
 from django.db.models.deletion import ProtectedError
+from django.contrib import messages
 
 
 def adicionar_fornecedor(request):
@@ -14,6 +15,7 @@ def adicionar_fornecedor(request):
 
         if form.is_valid():
             form.save()
+            messages.success(request, 'Fornecedor cadastrado com sucesso!')
             return redirect('fornecedores:listar_fornecedores')
     else:
         form = FornecedorForm()
@@ -44,6 +46,7 @@ def editar_fornecedor(request, id_fornecedor):
 
         if form.is_valid():
             form.save()
+            messages.success(request, 'Fornecedor atualizado com sucesso!')
             return redirect('fornecedores:listar_fornecedores')
     else:
         form = FornecedorForm(instance=fornecedor)
@@ -67,5 +70,7 @@ def excluir_fornecedor(request, id_fornecedor):
         }
 
         return render(request, template_name, context)
+
+    messages.success(request, 'Fornecedor excluído com sucesso!')
 
     return redirect('fornecedores:listar_fornecedores')
