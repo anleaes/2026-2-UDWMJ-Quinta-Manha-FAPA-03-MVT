@@ -14,8 +14,8 @@ def adicionar_venda(request):
         form = VendaForm(request.POST)
 
         if form.is_valid():
-            form.save()
-            return redirect('vendas:listar_vendas')
+            venda = form.save()
+            return redirect('vendas:detalhar_venda', id_venda=venda.id)
     else:
         form = VendaForm()
 
