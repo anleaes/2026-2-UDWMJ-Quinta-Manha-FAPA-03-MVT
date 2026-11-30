@@ -1,21 +1,129 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Consulta da Entrada - {{ block.super }}
+    Detalhes da entrada - {{ block.super }}
 {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/estoque.css' %}">
+{% endblock extra_css %}
 
 {% block body %}
 
-<h2>Detalhes da Entrada de Estoque</h2>
+    <div class="page-header">
 
-<p><strong>ID:</strong> {{ entrada.id }}</p>
-<p><strong>Fornecedor:</strong> {{ entrada.fornecedor }}</p>
-<p><strong>Material:</strong> {{ entrada.material }}</p>
-<p><strong>Funcionário:</strong> {{ entrada.funcionario }}</p>
-<p><strong>Quantidade recebida:</strong> {{ entrada.quantidade }}</p>
-<p><strong>Custo unitário:</strong> R$ {{ entrada.custo_unitario|floatformat:2 }}</p>
-<p><strong>Data da entrada:</strong> {{ entrada.data_entrada|date:"d/m/Y H:i" }}</p>
+        <div>
+            <h1>Detalhes da entrada</h1>
 
-<a href="{% url 'entradas_estoque:listar_entradas' %}">Voltar para a listagem</a>
+            <p class="page-description">
+                Consulte as informações do recebimento.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header estoque-detail-header">
+
+            <div class="estoque-material">
+
+                <div class="card-icon">
+
+                    <svg aria-hidden="true">
+                        <use href="{% static 'img/svg/icons.svg' %}#package"></use>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h2 class="card-title">
+                        {{ entrada.material }}
+                    </h2>
+
+                    <p class="card-description">
+                        {{ entrada.data_entrada|date:"d/m/Y" }}
+                        às
+                        {{ entrada.data_entrada|date:"H:i" }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="estoque-detail-grid">
+
+                <!-- Fornecedor -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Fornecedor
+                    </span>
+
+                    <strong class="estoque-detail-value">
+                        {{ entrada.fornecedor }}
+                    </strong>
+
+                </div>
+
+                <!-- Funcionario responsavel -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Funcionário responsável
+                    </span>
+
+                    <strong class="estoque-detail-value">
+                        {{ entrada.funcionario }}
+                    </strong>
+
+                </div>
+
+                <!-- Quantidade recebida -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Quantidade recebida
+                    </span>
+
+                    <strong class="estoque-detail-quantity entrada-quantity">
+                        +{{ entrada.quantidade }} un.
+                    </strong>
+
+                </div>
+
+                <!-- Custo unitario -->
+                <div class="estoque-detail-item">
+
+                    <span class="estoque-detail-label">
+                        Custo unitário
+                    </span>
+
+                    <strong class="estoque-detail-quantity">
+                        R$ {{ entrada.custo_unitario|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer card-footer-split">
+
+            <a href="{% url 'entradas_estoque:listar_entradas' %}"
+               class="btn btn-neutral">
+                Voltar para entradas
+            </a>
+
+        </div>
+
+    </div>
 
 {% endblock body %}
