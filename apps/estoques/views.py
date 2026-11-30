@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.core.exceptions import ValidationError
+from django.contrib import messages
 from .forms import EstoqueForm
 from .models import Estoque
 
@@ -18,6 +19,7 @@ def adicionar_estoque(request):
                     estoque = form.save(commit=False)
                     estoque.quantidade = 0
                     estoque.save()
+                    messages.success(request, 'Estoque cadastrado com sucesso!')
                     return redirect('estoques:listar_estoques')
                 except ValidationError as exc:
                     form.add_error(None, exc.message)
@@ -56,6 +58,7 @@ def editar_estoque(request, id_estoque):
                         'ultima_atualizacao'
                     ]
                 )
+                messages.success(request, 'Estoque atualizado com sucesso!')
                 return redirect('estoques:listar_estoques')
             except ValidationError as exc:
                 form.add_error(None, exc.message)
