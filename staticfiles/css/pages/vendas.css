@@ -1,0 +1,34 @@
+/* Tabela de vendas */
+.vendas-table {
+    min-width: 950px;
+}
+
+/* Largura da coluna do numero da venda */
+.vendas-table th:nth-child(1) {
+    width: 100px;
+}
+
+/* Largura da coluna de data */
+.vendas-table th:nth-child(4) {
+    width: 180px;
+}
+
+/* Largura da coluna do valor total */
+.vendas-table th:nth-child(5) {
+    width: 140px;
+}
+
+/* Largura da coluna de status */
+.vendas-table th:nth-child(6) {
+    width: 130px;
+}
+
+/* Largura da coluna de acoes */
+.vendas-table th:nth-child(7) {
+    width: 80px;
+}
+
+/* Acoes da tabela de vendas */
+.vendas-table .table-actions {
+    flex-wrap: nowrap;
+}
