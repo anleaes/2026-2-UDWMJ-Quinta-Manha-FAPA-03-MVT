@@ -254,6 +254,45 @@
     display: none;
 }
 
+/* Conteudo dos detalhes do ajuste */
+.ajuste-detail-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+
+    padding-bottom: var(--spacing-2xl);
+}
+
+/* Alinhamento dos indicadores da consulta */
+.ajuste-detail-summary .ajuste-preview-item {
+    align-items: flex-start;
+    text-align: left;
+}
+
+/* Identificacao do motivo */
+.ajuste-detail-label {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+/* Motivo completo do ajuste */
+.ajuste-detail-reason {
+    min-height: 64px;
+    padding: var(--spacing-md);
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    font-size: var(--font-size-sm);
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 /* Responsividade */
 @media (max-width: 768px) {
 
