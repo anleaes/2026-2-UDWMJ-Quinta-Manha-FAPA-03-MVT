@@ -1,23 +1,159 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    Venda - {{ block.super }}
+    {% if form.instance.pk %}
+        Editar venda
+    {% else %}
+        Nova venda
+    {% endif %} - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
 
-{% if form.instance.pk %}
-    <h2>Editar Venda</h2>
-{% else %}
-    <h2>Cadastro de Venda</h2>
-{% endif %}
+    <div class="page-header">
 
-<form method="POST">
-    {% csrf_token %}
+        <div>
 
-    {{ form.as_p }}
+            {% if form.instance.pk %}
 
-    <button type="submit">Salvar</button>
-</form>
+                <h1>
+                    Editar venda #{{ form.instance.pk|stringformat:"03d" }}
+                </h1>
+
+                <p class="page-description">
+                    Atualize os dados da venda aberta.
+                </p>
+
+            {% else %}
+
+                <h1>Nova venda</h1>
+
+                <p class="page-description">
+                    Informe os dados para iniciar uma venda.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <form method="POST" class="form">
+
+        {% csrf_token %}
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2 class="card-title">
+                    Dados da venda
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                {{ form.non_field_errors }}
+
+                <div class="form-grid">
+
+                    <!-- Comprador -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.comprador.id_for_label }}">
+                            Comprador
+                        </label>
+
+                        {{ form.comprador }}
+                        {{ form.comprador.errors }}
+
+                        <p class="form-help">
+                            Opcional. A venda pode ser realizada sem identificação.
+                        </p>
+
+                    </div>
+
+                    <!-- Funcionario responsavel -->
+                    <div class="form-group form-full">
+
+                        <label for="{{ form.funcionario.id_for_label }}">
+                            Funcionário responsável
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.funcionario }}
+                        {{ form.funcionario.errors }}
+
+                    </div>
+
+                    <!-- Informacao sobre a venda -->
+                    <div class="form-group form-full">
+
+                        <div class="alert alert-info" role="status">
+
+                            <p class="alert-message">
+
+                                {% if form.instance.pk %}
+
+                                    Somente vendas abertas podem ser editadas.
+
+                                {% else %}
+
+                                    Após iniciar a venda, você poderá adicionar os materiais.
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                {% if form.instance.pk %}
+
+                    <a href="{% url 'vendas:detalhar_venda' form.instance.pk %}"
+                       class="btn btn-neutral">
+                        Cancelar
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'vendas:listar_vendas' %}"
+                       class="btn btn-neutral">
+                        Cancelar
+                    </a>
+
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">
+
+                    {% if form.instance.pk %}
+
+                        Salvar alterações
+
+                    {% else %}
+
+                        Iniciar venda
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
 
 {% endblock body %}
