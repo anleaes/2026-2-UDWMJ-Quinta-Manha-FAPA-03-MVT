@@ -10,11 +10,30 @@ class FuncionarioForm(forms.ModelForm):
         exclude = ()
 
         widgets = {
-        'data_admissao': forms.DateInput(
-            format='%Y-%m-%d',
-            attrs={'type': 'date'}
-        )
-    }
+            'nome': forms.TextInput(
+                attrs={
+                    'placeholder': 'Informe o nome do funcionário'
+                }
+            ),
+
+            'cpf': forms.TextInput(
+                attrs={
+                    'placeholder': '000.000.000-00',
+                    'inputmode': 'numeric'
+                }
+            ),
+
+            'cargo': forms.TextInput(
+                attrs={
+                    'placeholder': 'Ex.: Vendedor'
+                }
+            ),
+
+            'data_admissao': forms.DateInput(
+                format='%Y-%m-%d',
+                attrs={'type': 'date'}
+            )
+        }
 
     def clean_cpf(self):
         cpf = self.cleaned_data['cpf']
