@@ -1,0 +1,34 @@
+{% with namespace=request.resolver_match.namespace %}
+
+    <nav class="tabs" aria-label="Navegação do estoque">
+
+        <!-- Estoque -->
+        <a href="{% url 'estoques:listar_estoques' %}"
+           class="tab-link {% if namespace == 'estoques' %}is-active{% endif %}"
+           {% if namespace == 'estoques' %}aria-current="page"{% endif %}>
+
+            Estoque
+
+        </a>
+
+        <!-- Entradas -->
+        <a href="{% url 'entradas_estoque:listar_entradas' %}"
+           class="tab-link {% if namespace == 'entradas_estoque' %}is-active{% endif %}"
+           {% if namespace == 'entradas_estoque' %}aria-current="page"{% endif %}>
+
+            Entradas
+
+        </a>
+
+        <!-- Ajustes -->
+        <a href="{% url 'ajustes_estoque:listar_ajustes' %}"
+           class="tab-link {% if namespace == 'ajustes_estoque' %}is-active{% endif %}"
+           {% if namespace == 'ajustes_estoque' %}aria-current="page"{% endif %}>
+
+            Ajustes
+
+        </a>
+
+    </nav>
+
+{% endwith %}

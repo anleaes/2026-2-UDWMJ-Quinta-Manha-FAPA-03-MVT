@@ -1,0 +1,29 @@
+/* Tabela de estoque */
+.estoque-table {
+    min-width: 750px;
+}
+
+/* Largura da coluna de quantidade */
+.estoque-table th:nth-child(2) {
+    width: 100px;
+}
+
+/* Largura da coluna de estoque minimo */
+.estoque-table th:nth-child(3) {
+    width: 100px;
+}
+
+/* Largura da coluna de situacao */
+.estoque-table th:nth-child(5) {
+    width: 180px;
+}
+
+/* Largura da coluna de acoes */
+.estoque-table th:nth-child(6) {
+    width: 110px;
+}
+
+/* Acoes da tabela */
+.estoque-table .table-actions {
+    flex-wrap: nowrap;
+}

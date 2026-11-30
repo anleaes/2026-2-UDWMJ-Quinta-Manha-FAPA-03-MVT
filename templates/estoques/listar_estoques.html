@@ -1,63 +1,153 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Lista de Estoques - {{ block.super }}
+    Estoque - {{ block.super }}
 {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/estoque.css' %}">
+{% endblock extra_css %}
 
 {% block body %}
 
+    {% include 'components/abas_estoque.html' %}
 
-<br />
-<a href="{% url 'estoques:adicionar_estoque' %}">Cadastrar novo estoque</a> |
-<a href="{% url 'entradas_estoque:listar_entradas' %}">Histórico de entradas</a> |
-<a href="{% url 'ajustes_estoque:listar_ajustes' %}">Histórico de ajustes</a>
-<br />
-<br />
-<b>Lista de Estoques</b>
-<br />
-<br />
+    <div class="page-header">
 
-{% if estoques %}
-    <table border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Material</th>
-                <th>Quantidade</th>
-                <th>Estoque mínimo</th>
-                <th>Localização</th>
-                <th>Situação</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for estoque in estoques %}
+        <div>
+            <h1>Controle de estoque</h1>
+
+            <p class="page-description">
+                Gerencie os saldos e movimentações dos materiais.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="page-header">
+
+        <div>
+            <h2>Estoque atual</h2>
+        </div>
+
+        <div class="page-actions">
+
+            <a href="{% url 'estoques:adicionar_estoque' %}"
+               class="btn btn-primary">
+
+                <svg class="btn-icon" aria-hidden="true">
+                    <use href="{% static 'img/svg/icons.svg' %}#plus"></use>
+                </svg>
+
+                Novo estoque
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table estoque-table"
+               aria-label="Estoque atual dos materiais">
+
+            <thead>
                 <tr>
-                    <td>{{ estoque.id }}</td>
-                    <td>{{ estoque.material }}</td>
-                    <td>{{ estoque.quantidade }}</td>
-                    <td>{{ estoque.estoque_minimo }}</td>
-                    <td>{{ estoque.localizacao }}</td>
-                    <td>
-                        {% if estoque.quantidade < estoque.estoque_minimo %}
-                            <strong>Abaixo do estoque mínimo</strong>
-                        {% else %}
-                            Estoque normal
-                        {% endif %}
-                    </td>
-                    <td>
-                        <a href="{% url 'estoques:consultar_estoque' estoque.id %}">Consultar</a> |
-                        <a href="{% url 'estoques:editar_estoque' estoque.id %}">Editar</a> |
-                        <a href="{% url 'estoques:movimentar_estoque' estoque.id %}">Movimentar</a>
-                        {% if estoque.material.ativo %}
-                            | <a href="{% url 'ajustes_estoque:adicionar_ajuste_estoque' estoque.id %}">Ajustar</a>
-                        {% endif %}
-                    </td>
+                    <th scope="col">Material</th>
+                    <th scope="col" class="table-center">Qtd.</th>
+                    <th scope="col" class="table-center">Mínimo</th>
+                    <th scope="col">Localização</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Ações</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-{% else %}
-    <p>Não há estoques cadastrados.</p>
-{% endif %}
+            </thead>
+
+            <tbody>
+
+                {% for estoque in estoques %}
+
+                    <tr>
+
+                        <td>{{ estoque.material }}</td>
+
+                        <td class="table-number table-center">
+                            {{ estoque.quantidade }}
+                        </td>
+
+                        <td class="table-number table-center">
+                            {{ estoque.estoque_minimo }}
+                        </td>
+
+                        <td>{{ estoque.localizacao }}</td>
+
+                        <td>
+
+                            {% if estoque.quantidade < estoque.estoque_minimo %}
+
+                                <span class="badge badge-danger">
+                                    Abaixo do mínimo
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-success">
+                                    Normal
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Consultar estoque -->
+                                <a href="{% url 'estoques:consultar_estoque' estoque.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Consultar estoque"
+                                   aria-label="Consultar estoque de {{ estoque.material }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#eye"></use>
+                                    </svg>
+
+                                </a>
+
+                                <!-- Editar estoque -->
+                                <a href="{% url 'estoques:editar_estoque' estoque.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Editar estoque"
+                                   aria-label="Editar estoque de {{ estoque.material }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="table-empty">
+                            Nenhum estoque cadastrado.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
 {% endblock body %}
