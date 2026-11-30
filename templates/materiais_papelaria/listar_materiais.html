@@ -1,69 +1,196 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Lista de Materiais - {{ block.super }}
+    Materiais - {{ block.super }}
 {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/materiais.css' %}">
+{% endblock extra_css %}
 
 {% block body %}
 
-<h2>Materiais de Papelaria</h2>
+    <div class="page-header">
 
-{% if erro %}
-    <p>{{ erro }}</p>
-{% endif %}
+        <div>
+            <h1>Materiais de papelaria</h1>
 
-<a href="{% url 'materiais_papelaria:adicionar_material' %}">
-    Cadastrar novo material
-</a>
+            <p class="page-description">
+                Gerencie os registros cadastrados no sistema.
+            </p>
+        </div>
 
-<br><br>
+        <div class="page-actions">
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>Imagem</th>
-            <th>Código Interno</th>
-            <th>Nome</th>
-            <th>Preço</th>
-            <th>Grupo</th>
-            <th>Marca</th>
-            <th>Ativo</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for material in materiais %}
-        <tr>
-            <td>
-                {% if material.imagem_material %}
-                    <img src="{{ material.imagem_material.url }}" alt="{{ material.nome_comercial }}" width="80">
-                {% endif %}
-            </td>
-            <td>{{ material.codigo_interno }}</td>
-            <td>{{ material.nome_comercial }}</td>
-            <td>R$ {{ material.preco_venda }}</td>
-            <td>{{ material.grupo }}</td>
-            <td>{{ material.marca }}</td>
-            <td>{% if material.ativo %}Sim{% else %}Não{% endif %}</td>
-            <td>
-                <a href="{% url 'materiais_papelaria:editar_material' material.id %}">
-                    Editar
-                </a>
+            <a href="{% url 'materiais_papelaria:adicionar_material' %}"
+               class="btn btn-primary">
 
-                <form method="POST"
-                      action="{% url 'materiais_papelaria:excluir_material' material.id %}"
-                      onsubmit="return confirm('Tem certeza que deseja excluir este material?');">
-                    {% csrf_token %}
-                    <button type="submit">Excluir</button>
-                </form>
-            </td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="8">Nenhum material cadastrado.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+                <svg class="btn-icon" aria-hidden="true">
+                    <use href="{% static 'img/svg/icons.svg' %}#plus"></use>
+                </svg>
+
+                Novo material
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if erro %}
+
+        <div class="alert-container">
+
+            <div class="alert alert-danger" role="alert">
+
+                <p class="alert-message">
+                    {{ erro }}
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <div class="table-container">
+
+        <table class="data-table materiais-table"
+               aria-label="Materiais cadastrados">
+
+            <thead>
+                <tr>
+                    <th scope="col">Foto</th>
+                    <th scope="col">Código</th>
+                    <th scope="col">Nome comercial</th>
+                    <th scope="col" class="table-center">Preço</th>
+                    <th scope="col">Grupo</th>
+                    <th scope="col">Marca</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for material in materiais %}
+
+                    <tr>
+
+                        <td>
+
+                            {% if material.imagem_material %}
+
+                                <img src="{{ material.imagem_material.url }}"
+                                     alt="{{ material.nome_comercial }}"
+                                     class="material-imagem"
+                                     loading="lazy">
+
+                            {% else %}
+
+                                <div class="material-sem-imagem"
+                                     aria-label="Sem imagem"
+                                     role="img">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#package"></use>
+                                    </svg>
+
+                                </div>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="table-nowrap">
+                            {{ material.codigo_interno }}
+                        </td>
+
+                        <td>{{ material.nome_comercial }}</td>
+
+                        <td class="table-number table-center">
+                            R$ {{ material.preco_venda|floatformat:2 }}
+                        </td>
+
+                        <td>{{ material.grupo }}</td>
+
+                        <td>{{ material.marca }}</td>
+
+                        <td>
+
+                            {% if material.ativo %}
+
+                                <span class="badge badge-success">
+                                    Ativo
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-neutral">
+                                    Inativo
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Editar material -->
+                                <a href="{% url 'materiais_papelaria:editar_material' material.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Editar material"
+                                   aria-label="Editar {{ material.nome_comercial }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
+                                    </svg>
+
+                                </a>
+
+                                <!-- Excluir material -->
+                                <form method="POST"
+                                      action="{% url 'materiais_papelaria:excluir_material' material.id %}"
+                                      data-confirm="Deseja realmente excluir este material?">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            title="Excluir material"
+                                            aria-label="Excluir {{ material.nome_comercial }}">
+
+                                        <svg class="btn-icon" aria-hidden="true">
+                                            <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="table-empty">
+                            Nenhum material cadastrado.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 {% endblock body %}

@@ -1,0 +1,133 @@
+/* Tabela de materiais */
+.materiais-table {
+    min-width: 850px;
+}
+
+/* Largura da coluna de foto */
+.materiais-table th:nth-child(1) {
+    width: 84px;
+}
+
+/* Largura da coluna de codigo */
+.materiais-table th:nth-child(2) {
+    width: 110px;
+}
+
+/* Largura da coluna de preco */
+.materiais-table th:nth-child(4) {
+    width: 110px;
+}
+
+/* Largura da coluna de status */
+.materiais-table th:nth-child(7) {
+    width: 95px;
+}
+
+/* Largura da coluna de acoes */
+.materiais-table th:nth-child(8) {
+    width: 110px;
+}
+
+.materiais-table .table-actions {
+    flex-wrap: nowrap;
+}
+
+/* Miniaturas dos materiais */
+.material-imagem,
+.material-sem-imagem {
+    width: 52px;
+    height: 52px;
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    object-fit: contain;
+}
+
+/* Material sem imagem */
+.material-sem-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-text-muted);
+}
+
+/* Distribuicao do formulario */
+.material-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+
+    gap: var(--spacing-lg);
+}
+
+/* Pre-visualizacao da imagem */
+.material-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 240px;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-background);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    overflow: hidden;
+}
+
+.material-preview-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* Estado sem imagem selecionada */
+.material-preview-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--spacing-sm);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+.material-preview-placeholder svg {
+    width: 48px;
+    height: 48px;
+
+    fill: none;
+    stroke: var(--color-secondary);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Controle de visibilidade da previa */
+.material-preview [hidden] {
+    display: none;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .material-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .material-preview {
+        height: 200px;
+    }
+
+}
