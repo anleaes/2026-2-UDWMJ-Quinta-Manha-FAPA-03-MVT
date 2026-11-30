@@ -8,6 +8,34 @@ class FornecedorForm(forms.ModelForm):
         model = Fornecedor
         exclude = ()
 
+        widgets = {
+            'nome': forms.TextInput(
+                attrs={
+                    'placeholder': 'Ex.: Distribuidora Alfa'
+                }
+            ),
+
+            'cnpj': forms.TextInput(
+                attrs={
+                    'placeholder': '00.000.000/0000-00',
+                    'inputmode': 'numeric'
+                }
+            ),
+
+            'telefone': forms.TextInput(
+                attrs={
+                    'placeholder': '(00) 00000-0000',
+                    'inputmode': 'tel'
+                }
+            ),
+
+            'email': forms.EmailInput(
+                attrs={
+                    'placeholder': 'contato@empresa.com.br'
+                }
+            )
+        }
+
     def _normalizar_cnpj(self, cnpj):
         return cnpj.replace('.', '').replace('/', '').replace('-', '').strip()
 
