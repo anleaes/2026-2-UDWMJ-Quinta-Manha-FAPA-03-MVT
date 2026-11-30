@@ -32,3 +32,140 @@
 .vendas-table .table-actions {
     flex-wrap: nowrap;
 }
+
+/* Estrutura dos detalhes da venda */
+.venda-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+
+    min-width: 0;
+}
+
+/* Cabecalho dos cards da venda */
+.venda-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+/* Distribuicao dos dados da venda */
+.venda-data-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+}
+
+/* Agrupamento das informacoes */
+.venda-data-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+
+    min-width: 0;
+}
+
+/* Identificacao dos dados */
+.venda-data-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Valores dos dados */
+.venda-data-value {
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* Tabela de itens da venda */
+.venda-items-table {
+    min-width: 550px;
+}
+
+/* Largura da coluna de quantidade */
+.venda-items-table th:nth-child(2) {
+    width: 100px;
+}
+
+/* Largura da coluna de preco unitario */
+.venda-items-table th:nth-child(3) {
+    width: 150px;
+}
+
+/* Largura da coluna de subtotal */
+.venda-items-table th:nth-child(4) {
+    width: 150px;
+}
+
+/* Informacoes dos itens */
+.venda-items-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+/* Valor total da venda */
+.venda-total {
+    color: var(--color-primary);
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Resumo do pagamento */
+.venda-payment-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+}
+
+/* Informacoes do pagamento */
+.venda-payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+
+    min-width: 0;
+}
+
+/* Acoes dos detalhes da venda */
+.venda-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .venda-data-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Adaptacao para smartphones menores */
+@media (max-width: 480px) {
+
+    .venda-data-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .venda-payment-body {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
