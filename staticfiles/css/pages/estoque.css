@@ -27,3 +27,83 @@
 .estoque-table .table-actions {
     flex-wrap: nowrap;
 }
+
+/* Cabecalho dos detalhes do estoque */
+.estoque-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+/* Identificacao do material */
+.estoque-material {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+/* Distribuicao das informacoes */
+.estoque-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-xl);
+
+    padding-bottom: var(--spacing-lg);
+}
+
+/* Agrupamento das informacoes */
+.estoque-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    min-width: 0;
+}
+
+/* Identificacao das informacoes */
+.estoque-detail-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Destaque das quantidades */
+.estoque-detail-quantity {
+    color: var(--color-text);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* Valores das informacoes */
+.estoque-detail-value {
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .estoque-detail-grid {
+        gap: var(--spacing-lg);
+    }
+
+}
+
+/* Adaptacao para smartphones menores */
+@media (max-width: 480px) {
+
+    .estoque-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
