@@ -11,3 +11,8 @@ class PagamentoForm(forms.ModelForm):
         widgets = {
             'forma_pagamento': forms.RadioSelect(),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['forma_pagamento'].choices = Pagamento.FormaPagamento.choices
