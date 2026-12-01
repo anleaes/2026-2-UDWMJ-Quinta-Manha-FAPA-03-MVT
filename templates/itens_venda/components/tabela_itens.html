@@ -1,6 +1,8 @@
+{% load static %}
+
 <div class="table-container">
 
-    <table class="data-table venda-items-table"
+    <table class="data-table venda-items-table{% if pode_editar_itens %} venda-items-table-editable{% endif %}"
            aria-label="Itens da venda">
 
         <thead>
@@ -9,6 +11,13 @@
                 <th scope="col" class="table-center">Qtd.</th>
                 <th scope="col" class="table-number">Preço un.</th>
                 <th scope="col" class="table-number">Subtotal</th>
+
+                {% if pode_editar_itens %}
+
+                    <th scope="col">Ações</th>
+
+                {% endif %}
+
             </tr>
         </thead>
 
@@ -32,14 +41,63 @@
                         R$ {{ item.calcular_subtotal|floatformat:2 }}
                     </td>
 
+                    {% if pode_editar_itens %}
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Editar item -->
+                                <a href="{% url 'itens_venda:editar_item' venda.id item.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Editar item"
+                                   aria-label="Editar {{ item.material }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#pencil"></use>
+                                    </svg>
+
+                                </a>
+
+                                <!-- Remover item -->
+                                <form method="POST"
+                                      action="{% url 'itens_venda:remover_item' venda.id item.id %}"
+                                      data-confirm="Deseja realmente remover este item da venda?">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            title="Remover item"
+                                            aria-label="Remover {{ item.material }}">
+
+                                        <svg class="btn-icon" aria-hidden="true">
+                                            <use href="{% static 'img/svg/icons.svg' %}#trash"></use>
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    {% endif %}
+
                 </tr>
 
             {% empty %}
 
                 <tr>
-                    <td colspan="4" class="table-empty">
+
+                    <td colspan="{% if pode_editar_itens %}5{% else %}4{% endif %}"
+                        class="table-empty">
+
                         Nenhum item cadastrado.
+
                     </td>
+
                 </tr>
 
             {% endfor %}

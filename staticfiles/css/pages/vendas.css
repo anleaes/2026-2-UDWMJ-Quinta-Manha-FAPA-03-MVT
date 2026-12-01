@@ -87,6 +87,11 @@
     min-width: 550px;
 }
 
+/* Tabela de itens com acoes */
+.venda-items-table-editable {
+    min-width: 650px;
+}
+
 /* Largura da coluna de quantidade */
 .venda-items-table th:nth-child(2) {
     width: 100px;
@@ -100,6 +105,16 @@
 /* Largura da coluna de subtotal */
 .venda-items-table th:nth-child(4) {
     width: 150px;
+}
+
+/* Largura da coluna de acoes */
+.venda-items-table th:nth-child(5) {
+    width: 110px;
+}
+
+/* Acoes da tabela de itens */
+.venda-items-table .table-actions {
+    flex-wrap: nowrap;
 }
 
 /* Informacoes dos itens */
