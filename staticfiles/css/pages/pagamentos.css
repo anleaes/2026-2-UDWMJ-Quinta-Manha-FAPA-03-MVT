@@ -1,0 +1,163 @@
+/* Tabela de pagamentos */
+.pagamentos-table {
+    min-width: 800px;
+}
+
+/* Largura da coluna da venda */
+.pagamentos-table th:nth-child(1) {
+    width: 100px;
+}
+
+/* Largura da coluna do valor */
+.pagamentos-table th:nth-child(3) {
+    width: 140px;
+}
+
+/* Largura da coluna de status */
+.pagamentos-table th:nth-child(4) {
+    width: 130px;
+}
+
+/* Largura da coluna de data */
+.pagamentos-table th:nth-child(5) {
+    width: 180px;
+}
+
+/* Largura da coluna de acoes */
+.pagamentos-table th:nth-child(6) {
+    width: 80px;
+}
+
+/* Acoes da tabela de pagamentos */
+.pagamentos-table .table-actions {
+    flex-wrap: nowrap;
+}
+
+/* Agrupamento dos dados do pagamento */
+.pagamento-data-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+
+    min-width: 0;
+}
+
+/* Identificacao dos dados */
+.pagamento-data-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Valores dos dados */
+.pagamento-data-value {
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* Destaque do valor total */
+.pagamento-total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+
+    padding: var(--spacing-xl);
+
+    background-color: var(--color-soft);
+    border-radius: var(--border-radius-lg);
+
+    text-align: center;
+}
+
+/* Valor total a pagar */
+.pagamento-total-value {
+    color: var(--color-primary);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Agrupamento das formas de pagamento */
+.pagamento-methods {
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+/* Titulo das formas de pagamento */
+.pagamento-methods legend {
+    margin-bottom: var(--spacing-md);
+    padding: 0;
+}
+
+/* Distribuicao das formas de pagamento */
+.pagamento-method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+}
+
+/* Opcao de pagamento */
+.pagamento-method {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    min-width: 0;
+    min-height: 46px;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+
+    font-size: var(--font-size-sm);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+/* Destaque ao passar o cursor */
+.pagamento-method:hover {
+    border-color: var(--color-primary);
+}
+
+/* Opcao selecionada */
+.pagamento-method:has(input:checked) {
+    background-color: var(--color-soft);
+    border-color: var(--color-primary);
+}
+
+/* Destaque ao navegar pelo teclado */
+.pagamento-method:focus-within {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+/* Erros da forma de pagamento */
+.pagamento-methods .errorlist {
+    margin-top: var(--spacing-sm);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+
+    .pagamento-method-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}

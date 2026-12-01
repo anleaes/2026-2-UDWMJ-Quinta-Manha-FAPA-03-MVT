@@ -1,37 +1,261 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Detalhes do Pagamento - {{ block.super }}
+    Detalhes do pagamento - {{ block.super }}
 {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/pagamentos.css' %}">
+{% endblock extra_css %}
 
 {% block body %}
 
-<h2>Detalhes do Pagamento #{{ pagamento.id }}</h2>
+    <div class="page-header">
 
-{% if erro %}
-    <p>{{ erro }}</p>
-{% endif %}
+        <div>
 
-<p><strong>Venda:</strong> <a href="{% url 'vendas:detalhar_venda' pagamento.venda_id %}">Venda #{{ pagamento.venda_id }}</a></p>
-<p><strong>Forma de pagamento:</strong> {{ pagamento.get_forma_pagamento_display }}</p>
-<p><strong>Valor:</strong> R$ {{ pagamento.valor|floatformat:2 }}</p>
-<p><strong>Status:</strong> {{ pagamento.get_status_display }}</p>
-<p><strong>Data:</strong> {{ pagamento.data_pagamento|date:"d/m/Y H:i" }}</p>
+            <h1>
+                Pagamento da venda #{{ pagamento.venda_id|stringformat:"03d" }}
+            </h1>
 
-{% if pagamento.status == 'PENDENTE' %}
-    <form method="POST" action="{% url 'pagamentos:confirmar_pagamento' pagamento.id %}">
-        {% csrf_token %}
-        <button type="submit">Confirmar pagamento</button>
-    </form>
+            <p class="page-description">
+                Consulte os dados e a situação do pagamento.
+            </p>
 
-    <form method="POST" action="{% url 'pagamentos:cancelar_pagamento' pagamento.id %}">
-        {% csrf_token %}
-        <button type="submit">Cancelar pagamento</button>
-    </form>
-{% elif pagamento.status == 'CANCELADO' and pagamento.venda.status == 'ABERTA' %}
-    <a href="{% url 'pagamentos:adicionar_pagamento' pagamento.venda_id %}">Registrar novo pagamento</a>
-{% endif %}
+        </div>
 
-<a href="{% url 'pagamentos:listar_pagamentos' %}">Voltar para pagamentos</a>
+        {% if pagamento.status == 'CONFIRMADO' %}
+
+            <span class="badge badge-success">
+                {{ pagamento.get_status_display }}
+            </span>
+
+        {% elif pagamento.status == 'PENDENTE' %}
+
+            <span class="badge badge-warning">
+                {{ pagamento.get_status_display }}
+            </span>
+
+        {% else %}
+
+            <span class="badge badge-neutral">
+                {{ pagamento.get_status_display }}
+            </span>
+
+        {% endif %}
+
+    </div>
+
+    {% if erro %}
+
+        <div class="alert-container">
+
+            <div class="alert alert-danger" role="alert">
+
+                <p class="alert-message">
+                    {{ erro }}
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2 class="card-title">
+                Dados do pagamento
+            </h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="form-grid">
+
+                <!-- Venda vinculada -->
+                <div class="pagamento-data-item">
+
+                    <span class="pagamento-data-label">
+                        Venda
+                    </span>
+
+                    <strong class="pagamento-data-value">
+                        #{{ pagamento.venda_id|stringformat:"03d" }}
+                    </strong>
+
+                </div>
+
+                <!-- Forma de pagamento -->
+                <div class="pagamento-data-item">
+
+                    <span class="pagamento-data-label">
+                        Forma de pagamento
+                    </span>
+
+                    <strong class="pagamento-data-value">
+                        {{ pagamento.get_forma_pagamento_display }}
+                    </strong>
+
+                </div>
+
+                <!-- Comprador -->
+                <div class="pagamento-data-item">
+
+                    <span class="pagamento-data-label">
+                        Comprador
+                    </span>
+
+                    <strong class="pagamento-data-value">
+                        {{ pagamento.venda.comprador|default_if_none:"Não identificado" }}
+                    </strong>
+
+                </div>
+
+                <!-- Data do pagamento -->
+                <div class="pagamento-data-item">
+
+                    <span class="pagamento-data-label">
+                        Data do pagamento
+                    </span>
+
+                    <strong class="pagamento-data-value">
+                        {{ pagamento.data_pagamento|date:"d/m/Y" }}
+                        —
+                        {{ pagamento.data_pagamento|date:"H:i" }}
+                    </strong>
+
+                </div>
+
+                <!-- Valor do pagamento -->
+                <div class="pagamento-total form-full">
+
+                    <span class="pagamento-data-label">
+                        Valor do pagamento
+                    </span>
+
+                    <strong class="pagamento-total-value">
+                        R$ {{ pagamento.valor|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+                <!-- Informacao sobre o status do pagamento -->
+                <div class="form-group form-full">
+
+                    {% if pagamento.status == 'PENDENTE' %}
+
+                        <div class="alert alert-warning" role="status">
+
+                            <p class="alert-message">
+                                Ao confirmar o pagamento, a venda será finalizada
+                                e os materiais serão baixados do estoque.
+                            </p>
+
+                        </div>
+
+                    {% elif pagamento.status == 'CONFIRMADO' %}
+
+                        <div class="alert alert-success" role="status">
+
+                            <p class="alert-message">
+                                Pagamento confirmado. A venda foi finalizada com sucesso.
+                            </p>
+
+                        </div>
+
+                    {% elif pagamento.status == 'CANCELADO' %}
+
+                        <div class="alert alert-neutral" role="status">
+
+                            <p class="alert-message">
+
+                                Este pagamento foi cancelado.
+
+                                {% if pagamento.venda.status == 'ABERTA' %}
+
+                                    Para registrar um novo pagamento,
+                                    retorne aos detalhes da venda.
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                    <p class="form-help">
+                        Pagamento simulado para fins acadêmicos.
+                        Nenhuma cobrança real será realizada.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer card-footer-split">
+
+            <a href="{% url 'pagamentos:listar_pagamentos' %}"
+               class="btn btn-neutral">
+
+                Voltar para pagamentos
+
+            </a>
+
+            <div class="page-actions">
+
+                <a href="{% url 'vendas:detalhar_venda' pagamento.venda_id %}"
+                   class="btn {% if pagamento.status == 'PENDENTE' %}btn-secondary{% else %}btn-primary{% endif %}">
+
+                    Ir para venda
+
+                </a>
+
+                {% if pagamento.status == 'PENDENTE' %}
+
+                    <!-- Cancelar pagamento -->
+                    <form method="POST"
+                          action="{% url 'pagamentos:cancelar_pagamento' pagamento.id %}"
+                          data-confirm="Deseja realmente cancelar este pagamento?">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-danger">
+
+                            Cancelar pagamento
+
+                        </button>
+
+                    </form>
+
+                    <!-- Confirmar pagamento -->
+                    <form method="POST"
+                          action="{% url 'pagamentos:confirmar_pagamento' pagamento.id %}"
+                          data-confirm="Deseja confirmar o pagamento e finalizar a venda? Esta operação realizará a baixa no estoque.">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-primary">
+
+                            Confirmar pagamento
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
 
 {% endblock body %}
