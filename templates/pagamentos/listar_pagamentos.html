@@ -1,44 +1,139 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
     Pagamentos - {{ block.super }}
 {% endblock title %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/pagamentos.css' %}">
+{% endblock extra_css %}
+
 {% block body %}
 
-<h2>Pagamentos</h2>
+    <div class="page-header">
 
-<a href="{% url 'vendas:listar_vendas' %}">Voltar para vendas</a>
+        <div>
 
-<table border="1">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Venda</th>
-            <th>Forma de pagamento</th>
-            <th>Valor</th>
-            <th>Status</th>
-            <th>Data</th>
-            <th>Ação</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for pagamento in pagamentos %}
-        <tr>
-            <td>{{ pagamento.id }}</td>
-            <td>Venda #{{ pagamento.venda_id }}</td>
-            <td>{{ pagamento.get_forma_pagamento_display }}</td>
-            <td>R$ {{ pagamento.valor|floatformat:2 }}</td>
-            <td>{{ pagamento.get_status_display }}</td>
-            <td>{{ pagamento.data_pagamento|date:"d/m/Y H:i" }}</td>
-            <td><a href="{% url 'pagamentos:detalhar_pagamento' pagamento.id %}">Detalhes</a></td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="7">Nenhum pagamento cadastrado.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+            <h1>Pagamentos</h1>
+
+            <p class="page-description">
+                Consulte os pagamentos registrados nas vendas.
+            </p>
+
+        </div>
+
+        <div class="page-actions">
+
+            <a href="{% url 'vendas:listar_vendas' %}"
+               class="btn btn-neutral">
+
+                Voltar para vendas
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table pagamentos-table"
+               aria-label="Histórico de pagamentos">
+
+            <thead>
+                <tr>
+                    <th scope="col">Venda</th>
+                    <th scope="col">Forma de pagamento</th>
+                    <th scope="col" class="table-number">Valor</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for pagamento in pagamentos %}
+
+                    <tr>
+
+                        <td class="table-nowrap">
+                            #{{ pagamento.venda_id|stringformat:"03d" }}
+                        </td>
+
+                        <td>
+                            {{ pagamento.get_forma_pagamento_display }}
+                        </td>
+
+                        <td class="table-number">
+                            R$ {{ pagamento.valor|floatformat:2 }}
+                        </td>
+
+                        <td>
+
+                            {% if pagamento.status == 'CONFIRMADO' %}
+
+                                <span class="badge badge-success">
+                                    {{ pagamento.get_status_display }}
+                                </span>
+
+                            {% elif pagamento.status == 'PENDENTE' %}
+
+                                <span class="badge badge-warning">
+                                    {{ pagamento.get_status_display }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-neutral">
+                                    {{ pagamento.get_status_display }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="table-nowrap">
+                            {{ pagamento.data_pagamento|date:"d/m/y H:i" }}
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <!-- Consultar pagamento -->
+                                <a href="{% url 'pagamentos:detalhar_pagamento' pagamento.id %}"
+                                   class="btn btn-secondary btn-sm"
+                                   title="Consultar pagamento"
+                                   aria-label="Consultar pagamento da venda {{ pagamento.venda_id }}">
+
+                                    <svg class="btn-icon" aria-hidden="true">
+                                        <use href="{% static 'img/svg/icons.svg' %}#eye"></use>
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="table-empty">
+                            Nenhum pagamento cadastrado.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
 {% endblock body %}

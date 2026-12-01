@@ -1,3 +1,38 @@
+/* Tabela de pagamentos */
+.pagamentos-table {
+    min-width: 800px;
+}
+
+/* Largura da coluna da venda */
+.pagamentos-table th:nth-child(1) {
+    width: 100px;
+}
+
+/* Largura da coluna do valor */
+.pagamentos-table th:nth-child(3) {
+    width: 140px;
+}
+
+/* Largura da coluna de status */
+.pagamentos-table th:nth-child(4) {
+    width: 130px;
+}
+
+/* Largura da coluna de data */
+.pagamentos-table th:nth-child(5) {
+    width: 180px;
+}
+
+/* Largura da coluna de acoes */
+.pagamentos-table th:nth-child(6) {
+    width: 80px;
+}
+
+/* Acoes da tabela de pagamentos */
+.pagamentos-table .table-actions {
+    flex-wrap: nowrap;
+}
+
 /* Agrupamento dos dados do pagamento */
 .pagamento-data-item {
     display: flex;
