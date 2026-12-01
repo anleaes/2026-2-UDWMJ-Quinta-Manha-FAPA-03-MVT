@@ -1,0 +1,51 @@
+<div class="table-container">
+
+    <table class="data-table venda-items-table"
+           aria-label="Itens da venda">
+
+        <thead>
+            <tr>
+                <th scope="col">Material</th>
+                <th scope="col" class="table-center">Qtd.</th>
+                <th scope="col" class="table-number">Preço un.</th>
+                <th scope="col" class="table-number">Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in itens %}
+
+                <tr>
+
+                    <td>{{ item.material }}</td>
+
+                    <td class="table-number table-center">
+                        {{ item.quantidade }}
+                    </td>
+
+                    <td class="table-number">
+                        R$ {{ item.preco_unitario|floatformat:2 }}
+                    </td>
+
+                    <td class="table-number">
+                        R$ {{ item.calcular_subtotal|floatformat:2 }}
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="4" class="table-empty">
+                        Nenhum item cadastrado.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
