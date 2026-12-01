@@ -12,6 +12,14 @@ class ItemVendaForm(forms.ModelForm):
             "quantidade",
         ]
 
+        widgets = {
+            "quantidade": forms.NumberInput(
+                attrs={
+                    "placeholder": "Ex.: 1"
+                }
+            ),
+        }
+
     def __init__(self, *args, venda=None, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -34,3 +42,5 @@ class ItemVendaForm(forms.ModelForm):
                 )
 
             self.fields["material"].queryset = materiais
+            self.fields["material"].empty_label = "Selecione um material"
+            self.initial.setdefault("quantidade", 1)

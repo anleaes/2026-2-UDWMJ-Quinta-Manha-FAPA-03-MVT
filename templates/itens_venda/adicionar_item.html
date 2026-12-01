@@ -2,34 +2,177 @@
 
 {% block title %}
     {% if item %}
-        Editar Item
+        Editar item
     {% else %}
-        Adicionar Item
-    {% endif %}
-    - {{ block.super }}
+        Adicionar item
+    {% endif %} - {{ block.super }}
 {% endblock title %}
 
 {% block body %}
 
-{% if item %}
-    <h2>Editar Item da Venda #{{ venda.id }}</h2>
+    <div class="page-header">
 
-    <p><strong>Material:</strong> {{ item.material }}</p>
-    <p><strong>Preço unitário:</strong> R$ {{ item.preco_unitario|floatformat:2 }}</p>
-{% else %}
-    <h2>Adicionar Item à Venda #{{ venda.id }}</h2>
-{% endif %}
+        <div>
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Salvar</button>
-</form>
+            {% if item %}
 
-<br>
+                <h1>Editar item</h1>
 
-<a href="{% url 'itens_venda:listar_itens' venda.id %}">
-    Voltar para a lista de itens
-</a>
+                <p class="page-description">
+                    Venda #{{ venda.id|stringformat:"03d" }} — Atualize a quantidade do material.
+                </p>
+
+            {% else %}
+
+                <h1>Adicionar item</h1>
+
+                <p class="page-description">
+                    Venda #{{ venda.id|stringformat:"03d" }} — Informe o material e a quantidade.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <form method="POST" class="form">
+
+        {% csrf_token %}
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <h2 class="card-title">
+                    Dados do item
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                {{ form.non_field_errors }}
+
+                <div class="form-grid">
+
+                    <!-- Material -->
+                    <div class="form-group form-full">
+
+                        {% if item %}
+
+                            <label for="material_atual">
+                                Material
+                            </label>
+
+                            <input type="text"
+                                   id="material_atual"
+                                   value="{{ item.material }}"
+                                   readonly>
+
+                        {% else %}
+
+                            <label for="{{ form.material.id_for_label }}">
+                                Material
+                                <span class="form-required">*</span>
+                            </label>
+
+                            {{ form.material }}
+                            {{ form.material.errors }}
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Preco unitario -->
+                    {% if item %}
+
+                        <div class="form-group">
+
+                            <label for="preco_unitario">
+                                Preço unitário
+                            </label>
+
+                            <input type="text"
+                                   id="preco_unitario"
+                                   value="R$ {{ item.preco_unitario|floatformat:2 }}"
+                                   readonly>
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- Quantidade -->
+                    <div class="form-group{% if not item %} form-full{% endif %}">
+
+                        <label for="{{ form.quantidade.id_for_label }}">
+                            Quantidade
+                            <span class="form-required">*</span>
+                        </label>
+
+                        {{ form.quantidade }}
+                        {{ form.quantidade.errors }}
+
+                    </div>
+
+                    <!-- Informacao sobre o item -->
+                    <div class="form-group form-full">
+
+                        <div class="alert alert-info" role="status">
+
+                            <p class="alert-message">
+
+                                {% if item %}
+
+                                    O total da venda será recalculado automaticamente.
+
+                                {% else %}
+
+                                    O preço unitário é obtido do cadastro do material.
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer card-footer-split">
+
+                <a href="{% url 'itens_venda:listar_itens' venda.id %}"
+                   class="btn btn-neutral">
+
+                    Cancelar
+
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+
+                    {% if item %}
+
+                        Salvar alterações
+
+                    {% else %}
+
+                        Adicionar item
+
+                    {% endif %}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="form-help form-required-note">
+            * Campos obrigatórios
+        </p>
+
+    </form>
 
 {% endblock body %}
