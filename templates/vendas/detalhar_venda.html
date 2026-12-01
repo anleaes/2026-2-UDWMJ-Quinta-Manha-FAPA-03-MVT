@@ -172,57 +172,15 @@
 
                 <div class="card-body">
 
-                    <div class="table-container">
+                    {% if venda.status == 'ABERTA' and not pagamento or venda.status == 'ABERTA' and pagamento.status == 'CANCELADO' %}
 
-                        <table class="data-table venda-items-table"
-                               aria-label="Itens da venda">
+                        {% include 'itens_venda/components/tabela_itens.html' with pode_editar_itens=True %}
 
-                            <thead>
-                                <tr>
-                                    <th scope="col">Material</th>
-                                    <th scope="col" class="table-center">Qtd.</th>
-                                    <th scope="col" class="table-number">Preço un.</th>
-                                    <th scope="col" class="table-number">Subtotal</th>
-                                </tr>
-                            </thead>
+                    {% else %}
 
-                            <tbody>
+                        {% include 'itens_venda/components/tabela_itens.html' with pode_editar_itens=False %}
 
-                                {% for item in itens %}
-
-                                    <tr>
-
-                                        <td>{{ item.material }}</td>
-
-                                        <td class="table-number table-center">
-                                            {{ item.quantidade }}
-                                        </td>
-
-                                        <td class="table-number">
-                                            R$ {{ item.preco_unitario|floatformat:2 }}
-                                        </td>
-
-                                        <td class="table-number">
-                                            R$ {{ item.calcular_subtotal|floatformat:2 }}
-                                        </td>
-
-                                    </tr>
-
-                                {% empty %}
-
-                                    <tr>
-                                        <td colspan="4" class="table-empty">
-                                            Nenhum item cadastrado.
-                                        </td>
-                                    </tr>
-
-                                {% endfor %}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
+                    {% endif %}
 
                 </div>
 
@@ -233,21 +191,6 @@
                         <span class="text-muted text-small">
                             {{ itens|length }} item{{ itens|length|pluralize:"s" }} cadastrado{{ itens|length|pluralize:"s" }}
                         </span>
-
-                        {% if venda.status == 'ABERTA' and itens %}
-
-                            {% if not pagamento or pagamento.status == 'CANCELADO' %}
-
-                                <a href="{% url 'itens_venda:listar_itens' venda.id %}"
-                                   class="btn btn-secondary btn-sm">
-
-                                    Gerenciar itens
-
-                                </a>
-
-                            {% endif %}
-
-                        {% endif %}
 
                     </div>
 

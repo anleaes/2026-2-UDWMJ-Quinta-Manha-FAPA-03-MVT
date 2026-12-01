@@ -1,71 +1,146 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}
-    Itens da Venda - {{ block.super }}
+    Itens da venda - {{ block.super }}
 {% endblock title %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/pages/vendas.css' %}">
+{% endblock extra_css %}
 
 {% block body %}
 
-<h2>Itens da Venda #{{ venda.id }}</h2>
+    {% with pagamento=venda.pagamento %}
 
-{% if erro %}
-    <p>{{ erro }}</p>
-{% endif %}
+        <div class="page-header">
 
-<p><strong>Status:</strong> {{ venda.get_status_display }}</p>
-<p><strong>Itens cadastrados:</strong> {{ itens|length }}</p>
+            <div>
 
-{% if venda.status == 'ABERTA' %}
-    <a href="{% url 'itens_venda:adicionar_item' venda.id %}">
-        Adicionar item
-    </a>
-{% endif %}
+                <h1>
+                    Itens da venda #{{ venda.id|stringformat:"03d" }}
+                </h1>
 
-<br><br>
+                <p class="page-description">
+                    Consulte os materiais registrados nesta venda.
+                </p>
 
-<table>
-    <thead>
-        <tr>
-            <th>Material</th>
-            <th>Quantidade</th>
-            <th>Preço unitário</th>
-            <th>Subtotal</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
+            </div>
 
-    <tbody>
-        {% for item in itens %}
-            <tr>
-                <td>{{ item.material }}</td>
-                <td>{{ item.quantidade }}</td>
-                <td>R$ {{ item.preco_unitario|floatformat:2 }}</td>
-                <td>R$ {{ item.calcular_subtotal|floatformat:2 }}</td>
-                <td>
+            {% if venda.status == 'ABERTA' %}
+
+                <span class="badge badge-warning">
+                    {{ venda.get_status_display }}
+                </span>
+
+            {% elif venda.status == 'FINALIZADA' %}
+
+                <span class="badge badge-success">
+                    {{ venda.get_status_display }}
+                </span>
+
+            {% else %}
+
+                <span class="badge badge-neutral">
+                    {{ venda.get_status_display }}
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        {% if erro %}
+
+            <div class="alert-container">
+
+                <div class="alert alert-danger" role="alert">
+
+                    <p class="alert-message">
+                        {{ erro }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <div class="venda-detail">
+
+            <div class="card">
+
+                <div class="card-header venda-card-header">
+
+                    <h2 class="card-title">
+                        Itens da venda
+                    </h2>
+
                     {% if venda.status == 'ABERTA' %}
-                        <a href="{% url 'itens_venda:editar_item' venda.id item.id %}">
-                            Editar
-                        </a>
 
-                        <form method="POST" action="{% url 'itens_venda:remover_item' venda.id item.id %}" onsubmit="return confirm('Deseja realmente remover este item?');">
-                            {% csrf_token %}
-                            <button type="submit">Remover</button>
-                        </form>
+                        {% if not pagamento or pagamento.status == 'CANCELADO' %}
+
+                            <a href="{% url 'itens_venda:adicionar_item' venda.id %}"
+                               class="btn btn-primary">
+
+                                <svg class="btn-icon" aria-hidden="true">
+                                    <use href="{% static 'img/svg/icons.svg' %}#plus"></use>
+                                </svg>
+
+                                Adicionar item
+
+                            </a>
+
+                        {% endif %}
+
                     {% endif %}
-                </td>
-            </tr>
-        {% empty %}
-            <tr>
-                <td colspan="5">Nenhum item cadastrado.</td>
-            </tr>
-        {% endfor %}
-    </tbody>
-</table>
 
-<p><strong>Valor total:</strong> R$ {{ venda.valor_total|floatformat:2 }}</p>
+                </div>
 
-<a href="{% url 'vendas:detalhar_venda' venda.id %}">
-    Voltar para os detalhes da venda
-</a>
+                <div class="card-body">
+
+                    {% if venda.status == 'ABERTA' and not pagamento or venda.status == 'ABERTA' and pagamento.status == 'CANCELADO' %}
+
+                        {% include 'itens_venda/components/tabela_itens.html' with pode_editar_itens=True %}
+
+                    {% else %}
+
+                        {% include 'itens_venda/components/tabela_itens.html' with pode_editar_itens=False %}
+
+                    {% endif %}
+
+                </div>
+
+                <div class="card-footer card-footer-split">
+
+                    <div class="venda-items-info">
+
+                        <span class="text-muted text-small">
+                            {{ itens|length }} item{{ itens|length|pluralize:"s" }} cadastrado{{ itens|length|pluralize:"s" }}
+                        </span>
+
+                    </div>
+
+                    <strong class="venda-total">
+                        Total: R$ {{ venda.valor_total|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="venda-detail-actions">
+
+                <a href="{% url 'vendas:detalhar_venda' venda.id %}"
+                   class="btn btn-neutral">
+
+                    Voltar para a venda
+
+                </a>
+
+            </div>
+
+        </div>
+
+    {% endwith %}
 
 {% endblock body %}
