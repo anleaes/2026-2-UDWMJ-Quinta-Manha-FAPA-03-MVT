@@ -23,7 +23,7 @@ def adicionar_item(request, id_venda):
 
         try:
             item.adicionar_item()
-            return redirect('itens_venda:listar_itens', id_venda)
+            return redirect('vendas:detalhar_venda', id_venda)
         except ValidationError as erro:
             form.add_error(None, erro.messages)
 
@@ -56,7 +56,7 @@ def editar_item(request, id_venda, id_item):
     item = get_object_or_404(ItemVenda, id=id_item, venda=venda)
 
     if venda.status != Venda.Status.ABERTA:
-        return redirect('itens_venda:listar_itens', id_venda)
+        return redirect('vendas:detalhar_venda', id_venda)
 
     form = ItemVendaForm(
         request.POST if request.method == 'POST' else None,
@@ -66,7 +66,7 @@ def editar_item(request, id_venda, id_item):
     if request.method == 'POST' and form.is_valid():
         try:
             item.atualizar_dados(form.cleaned_data['quantidade'])
-            return redirect('itens_venda:listar_itens', id_venda)
+            return redirect('vendas:detalhar_venda', id_venda)
         except ValidationError as erro:
             form.add_error(None, erro.messages)
 
@@ -87,7 +87,7 @@ def remover_item(request, id_venda, id_item):
     try:
         item.remover_item()
     except ValidationError as erro:
-        template_name = 'itens_venda/listar_itens.html'
+        template_name = 'vendas/detalhar_venda.html'
 
         context = {
             'venda': venda,
@@ -97,4 +97,4 @@ def remover_item(request, id_venda, id_item):
 
         return render(request, template_name, context)
 
-    return redirect('itens_venda:listar_itens', id_venda)
+    return redirect('vendas:detalhar_venda', id_venda)
